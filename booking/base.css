@@ -1091,3 +1091,17 @@ body.sgn-on main.wrap > .sgn { max-width: none; }
 .who-new .who-m { grid-column: 1 / -1; margin: 0; font-size: 15px; }
 @media (max-width: 900px) { .who-new { grid-template-columns: 1fr 1fr; } .who-new #nn, .who-new .btn { grid-column: 1 / -1; } }
 @media (max-width: 600px) { .toast { width: auto; max-width: none; } }
+
+/* review 40 (QC) */
+/* the "added" message steps aside while a drawer is open, so it never covers the drawer's button */
+body.popen .toast.show, body.dopen .toast.show { transform: translate(-50%, 160%); }
+/* checkout: the message shows at the top, clear of the buttons you are using */
+.toast.toast-top { top: 76px; bottom: auto; transform: translate(-50%, -260%); }
+.toast.toast-top.show { transform: translate(-50%, 0); }
+@media (max-width: 600px) {
+  body.popen .toast.show, body.dopen .toast.show { transform: translateY(160%); }
+  .toast.toast-top { top: 68px; transform: translateY(-260%); }
+  .toast.toast-top.show { transform: none; }
+}
+/* checkout: the list of what is missing sits clear of the buttons above it */
+#detErr, #detErr2 { margin: 18px 0 14px; }

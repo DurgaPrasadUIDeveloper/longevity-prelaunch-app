@@ -2,6 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Checkout · Yoda Longevity</title>
 <meta name="description" content="Check out your Yoda Longevity visit: sign in, choose who each booking is for and pay.">
+<link rel="icon" href="/yesterday/assets/brand/favicon-rounded.svg" type="image/svg+xml">
+<link rel="icon" href="/yesterday/assets/brand/favicon-rounded-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/yesterday/assets/brand/favicon-rounded.ico" sizes="any">
 <link rel="stylesheet" href="/booking/base.css">
 <style>
   .co { display: grid; grid-template-columns: 1fr 400px; gap: 64px; padding: 32px 0 120px; align-items: start; }
@@ -594,9 +597,13 @@
         const mm = /home collection (.+)$/.exec(h.when || '');
         if (h.fast === 'skip') facts.push(['Fasting sample', 'Skipped. Those results will not be in your report.']);
         else if (h.fast === 'lounge') facts.push(['Fasting sample', 'At the lounge when you arrive']);
-        else if (mm) facts.push(['Home sample collection', esc(mm[1]) + (h.addr ? ' at ' + esc(h.addr) : '')]); });
+        else if (mm) facts.push(['Home sample collection', (h.colDay && h.colDay !== h.day ? '' : dayLabel(h.day) + ', ') + esc(mm[1]) + (h.addr ? ' at ' + esc(h.addr) : '') + (many0() ? ' · for ' + esc(whoOf(h)) : '')]); });
+      // review 40 (QC): advanced tests and consultation requests are listed too
+      labs().forEach((t) => facts.push([esc(t.name), esc(t.when || 'Home collection') + (t.addr ? ' at ' + esc(t.addr) : '') + (many0() ? ' · for ' + esc(whoOf(t)) : '') + '. Mr Yoda confirms the exact time.']));
+      cart.items.filter((i) => i.type === 'request').forEach((r) => facts.push([esc(r.name), 'Consultation request. Our care team calls you to set a time.']));
       const c = cart.items.find((i) => i.type === 'card'); if (c) { const until = new Date(Date.now() + 365 * 864e5).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
         facts.push([esc(c.name), `${(c.holderNames || []).length ? 'For ' + esc(c.holderNames.join(', ')) + '. ' : ''}Valid until ${until}.`]); } }
+    if (!free) facts.push(['Paid', inr(cart.total()) + ', excluding GST']);
     const factsHtml = facts.length ? `<dl class="done-l">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : '';
     cart.clear(); sessionStorage.removeItem('yl-co-step'); sessionStorage.removeItem('yl-hq');
     $('main').innerHTML = `<div class="done-box"><p class="meta" style="margin:0 0 10px">Booking reference</p><p class="ref">${ref}</p><h1>${free ? 'Request sent.' : 'You are booked.'}</h1><p>We have sent your ${free ? 'request' : 'booking details and preparation notes'} to +91 ${u.mobile}${u.email ? ' and ' + esc(u.email) : ''}.${reqs ? ' Our care team calls you about your requests to set a time.' : ''}${review ? ' The lounge doctor reviews your health answers before your session and may suggest another one.' : ''}${hasHz ? ' ' + YL.RULES.fasting + ' Reception gives you your Horizon wristband when you arrive.' : ''}${myT ? ' Mr Yoda carries out your advanced tests. They also show in your Mr Yoda app under Orders when you sign in with the same mobile number.' : ''}</p>${factsHtml}<a class="btn" href="/booking/account.html#bookings">View my bookings</a></div>`;
