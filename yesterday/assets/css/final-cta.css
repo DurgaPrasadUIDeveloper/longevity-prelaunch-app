@@ -1,0 +1,75 @@
+/* Final CTA + light footer (28 Oct; Biograph's closing composition as reference, Yoda's own type, palette and voice).
+   CTA: full-width film of the model in the lounge (the still of its final frame sits underneath), a soft Void gradient
+   only at the foot for contrast, headline in the hero token, one line, the hero's Gold button. Her face stays clear: the
+   copy sits in the lower part of the frame. Footer: warm ivory (--ground), Void type, restrained columns. */
+.fc { position: relative; z-index: 7; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+  min-height: 100svh; padding: 120px var(--m) calc(clamp(56px, 9vh, 104px) + env(safe-area-inset-bottom)); overflow: hidden;
+  background: var(--void); color: var(--star); text-align: center; isolation: isolate; }
+.fc ::selection { background: var(--star); color: var(--void); }
+.fc-media { position: absolute; inset: 0; z-index: -1; }
+.fc-still, .fc-still img, .fc-video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fc-still img, .fc-video { object-fit: cover; object-position: 50% 32%; }
+.fc-video { opacity: 0; transition: opacity 1s ease; }
+.fc.is-playing .fc-video { opacity: 1; }
+/* Contrast only where the copy sits: a gradient rising from the foot; the top and her face stay untouched. */
+.fc-media::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, rgba(14, 14, 15, 0.86) 0%, rgba(14, 14, 15, 0.62) 22%, rgba(14, 14, 15, 0.2) 46%, rgba(14, 14, 15, 0) 62%); }
+.fc-copy { position: relative; max-width: 720px; }
+.fc-h { margin: 0; font: 400 var(--y-type-hero)/0.98 var(--f-display); letter-spacing: -0.02em; color: var(--star); text-wrap: balance; }
+.fc-h:focus { outline: none; }
+.fc-lead { margin: 18px auto 0; max-width: 30em; font: 400 var(--y-type-hero-body)/1.5 var(--f-text); color: rgba(233, 228, 218, 0.82); text-wrap: balance; }
+.fc .fc-cta { margin-top: 30px; background: var(--gold); color: var(--void); transition: background-color .45s cubic-bezier(.22, 1, .36, 1); }
+.fc .fc-cta:hover { background: #C99D62; color: var(--void); box-shadow: none; transform: none; }
+.fc .fc-cta:focus-visible { outline: 2px solid var(--star); outline-offset: 3px; }
+/* Short landscape screens: no room under her face, so the copy moves to a left column beside her, with a left-side gradient. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .fc { min-height: 100svh; justify-content: center; align-items: flex-start; text-align: left; padding: 96px var(--m) 32px; }
+  .fc-media::after { background: linear-gradient(90deg, rgba(14, 14, 15, 0.88) 0%, rgba(14, 14, 15, 0.62) 30%, rgba(14, 14, 15, 0) 52%); }
+  .fc-copy { max-width: 38%; }
+  .fc-h { font-size: 32px; }
+  .fc-lead { margin-left: 0; font-size: 14px; }
+  .fc .fc-cta { margin-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .fc-video { display: none; } }
+
+/* ---------- Light footer ---------- */
+.ft { background: var(--ground, #F4F2ED); color: var(--void); padding: clamp(64px, 6.5vw, 104px) var(--m) calc(28px + env(safe-area-inset-bottom)); }
+.ft ::selection { background: var(--void); color: var(--star); }
+.ft-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.ft-brand { display: flex; flex-direction: column; align-items: flex-start; }
+.ft-wm { display: block; width: clamp(180px, 16vw, 240px); height: auto; }
+.ft .ft-loc { margin: 14px 0 0; font: 400 16px/1.5 var(--f-text); color: rgba(14, 14, 15, 0.66); }
+.ft .ft-cta { margin-top: 28px; background: var(--void); color: var(--star); }
+.ft .ft-cta:hover { background: #29292a; }
+.ft .ft-cta:focus-visible { outline: 2px solid var(--void); outline-offset: 3px; }
+.ft-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.ft-ch { margin: 0 0 10px; font: 500 14px/1.5 var(--f-text); color: var(--void); }
+.ft .ft-nav { display: flex; flex-direction: column; align-items: flex-start; gap: 0; margin: 0; padding: 0; border: 0; }
+.ft .ft-nav a { min-height: 40px; color: rgba(14, 14, 15, 0.72); font: 400 15px/1.5 var(--f-text); }
+.ft .ft-nav a:hover { color: var(--void); text-decoration: underline; text-underline-offset: 4px; }
+.ft .ft-nav a:focus-visible { outline: 2px solid var(--void); outline-offset: 2px; }
+.ft .ft-contact { margin: 0; }
+.ft .ft-clist { flex-direction: column; align-items: flex-start; gap: 6px; }
+.ft .ft-cbtn { min-height: 40px; padding: 0 14px 0 10px; background: rgba(14, 14, 15, 0.05); color: var(--void); }
+.ft .ft-cbtn:hover { background: rgba(14, 14, 15, 0.1); }
+.ft .ft-ic { fill: var(--void); }
+.ft .ft-cbtn:focus-visible, .ft .ft-lbtn:focus-visible { outline: 2px solid var(--void); outline-offset: 2px; }
+.ft .ft-bottom { margin-top: clamp(56px, 6vw, 88px); padding-top: 20px; border-top: 1px solid rgba(14, 14, 15, 0.12); }
+.ft .ft-copy { color: rgba(14, 14, 15, 0.56); }
+.ft .ft-legal { align-items: center; gap: 18px; }
+.ft-demo-tag { font: 400 13px/1.5 var(--f-text); color: rgba(14, 14, 15, 0.5); }
+.ft .ft-lbtn { color: rgba(14, 14, 15, 0.72); }
+.ft .ft-lbtn:hover { color: var(--void); }
+@media (max-width: 899px) { .ft-main { grid-template-columns: 1fr; gap: 40px; } }
+@media (max-width: 759px) {
+  .fc { padding-top: 96px; }
+  .fc-still img, .fc-video { object-position: 50% 28%; }
+  .fc-h { font-size: clamp(34px, 9.6vw, 41px); }
+  .fc .fc-cta { width: 100%; max-width: 360px; }
+  .ft { padding-top: 56px; }
+  .ft .ft-cta { width: 100%; }
+  .ft-cols { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .ft .ft-bottom { flex-direction: column; align-items: flex-start; }
+  .ft .ft-legal { flex-wrap: wrap; gap: 4px 16px; }
+}
+@media (max-width: 374px) { .ft-cols { grid-template-columns: 1fr; } }

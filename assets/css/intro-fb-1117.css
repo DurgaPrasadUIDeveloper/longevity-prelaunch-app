@@ -1,0 +1,46 @@
+/* 17 Nov (Shali: "exactly like fontbarcelona.com, the half and half"): the Horizon Assessment intro takes the
+   reference's text block under the hero, measured at 1440: section 90 px top; title on the left half (x 120,
+   14.66 / 25.67 mono capitals); on the right half (from 50%, 597 px wide) centred 11 / 18.34 mono capital paragraphs
+   and an underlined LEARN MORE; phones: everything centred in one column (58 px top). The nine areas and the cards
+   follow below, full width. */
+html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction {
+  display: grid !important; grid-template-columns: 50% 50% !important; align-items: start !important; text-align: left !important;
+  max-width: none !important; width: 100% !important; margin: 0 !important; padding: 90px 0 0 !important; row-gap: 0 !important;
+}
+html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction .da-opening { display: contents !important; }
+html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction :is(.quiet-title, .quiet-title *) {
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif !important; font-size: 14.66px !important; line-height: 25.67px !important; font-weight: 400 !important; font-style: normal !important;
+  letter-spacing: 0 !important; word-spacing: 0 !important; text-transform: uppercase !important; color: #000 !important; text-align: left !important; font-size-adjust: none !important;
+}
+html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction .quiet-title {
+  grid-column: 1 !important; grid-row: 1 / span 3 !important; margin: 0 0 0 calc(120px - var(--qs-pad, 40px)) !important; max-width: 236px !important; padding: 0 !important;
+}
+html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction :is(.quiet-subhead, .quiet-body-one, .hz-more) {
+  grid-column: 2 !important; justify-self: start !important; width: 597px !important; max-width: calc(100% - 20px) !important; margin: 0 0 0 2px !important; padding: 0 !important;
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif !important; font-size: 11px !important; line-height: 18.34px !important; font-weight: 400 !important; font-style: normal !important;
+  letter-spacing: 0 !important; word-spacing: 0 !important; text-transform: uppercase !important; color: #000 !important; text-align: center !important; font-size-adjust: none !important; text-shadow: none !important;
+}
+html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction .quiet-subhead { grid-row: 1 !important; }
+html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction .quiet-body-one { grid-row: 2 !important; margin-top: 18px !important; }
+html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction .hz-more { grid-row: 3 !important; display: block !important; margin-top: 21px !important; text-decoration: none !important; }
+html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction .hz-more::after { content: ""; display: block; width: 93px; height: 1px; margin: 3px auto 0; background: #000; }
+@media (hover: hover) and (pointer: fine) { #quiet-story .horizon-introduction .hz-more:hover { opacity: .6; } }
+html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction .hz-areas { grid-column: 1 / -1 !important; grid-row: 4 !important; margin-top: 142px !important; }
+
+@media (max-width: 767px) {
+  html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction { grid-template-columns: 1fr !important; padding-top: 58px !important; }
+  html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction .quiet-title { grid-column: 1 !important; grid-row: 1 !important; justify-self: center !important; margin: 0 auto !important; text-align: center !important; max-width: 292px !important; }
+  html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction :is(.quiet-title, .quiet-title *) { text-align: center !important; }
+  html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction :is(.quiet-subhead, .quiet-body-one, .hz-more) { grid-column: 1 !important; width: auto !important; max-width: none !important; margin-left: 0 !important; line-height: 19px !important; }
+  html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction .quiet-subhead { grid-row: 2 !important; margin-top: 36px !important; }
+  html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction .quiet-body-one { grid-row: 3 !important; }
+  html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction .hz-more { grid-row: 4 !important; }
+  html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction .hz-areas { grid-row: 5 !important; margin-top: 81px !important; }
+}
+@media (max-width: 767px) {
+  html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction :is(.quiet-subhead, .quiet-body-one) { justify-self: stretch !important; }
+  html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction .hz-more { justify-self: center !important; width: auto !important; }
+}
+/* nine-area strip removed (17 Nov): the reference's 142 px bottom space now sits under the text block (81 px phones) */
+html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction { padding-bottom: 142px !important; }
+@media (max-width: 767px) { html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story .horizon-introduction { padding-bottom: 81px !important; } }

@@ -1,0 +1,73 @@
+/* Four quiet reading moments, continuing the opening story's typography and palette. */
+@font-face { font-family: "Yoda Horizon Icons"; font-style: normal; font-weight: 300; font-display: block; src: url("../fonts/material-symbols-rounded-horizon-300-v4.woff2") format("woff2"); }
+#assessment.hz-story { padding: 0; background: var(--void); color: var(--star); }
+#assessment :is(h2,h3,p,ol) { margin: 0; }
+#assessment .hz-hl { display: block; }
+#assessment .hz-list { list-style: none; padding: 0; }
+#assessment .hz-stage { display: block; width: 100%; max-width: none; margin: 0; }
+#assessment .hz-scene { display: flex; align-items: center; justify-content: center; min-height: 100svh; padding: 112px var(--yl-inset); text-align: center; }
+#assessment .hz-scene-inner { width: 100%; max-width: 1120px; margin: 0 auto; }
+#assessment :is(.hz-head,.hz-intro,.hz-cover,.hz-paths,.hz-closing,.hz-offer) { position: static; margin: 0; grid-area: auto; }
+#assessment .hz-head { display: block; }
+#assessment .hz-h { margin: 0; max-width: none; font: 300 clamp(56px,7.5vw,112px)/1.02 var(--f-display); letter-spacing: -.045em; padding-bottom: .08em; background: linear-gradient(115deg,var(--star) 12%,#e8d7be 58%,var(--gold)); background-clip: text; -webkit-background-clip: text; color: transparent; }
+#assessment .hz-intro { display: block; max-width: 740px; margin: 40px auto 0; }
+#assessment .hz-lede { font: 400 18px/1.6 var(--f-text); color: rgba(233,228,218,.8); }
+#assessment .hz-sub { margin-top: 20px; font: 400 16px/1.6 var(--f-text); color: rgba(233,228,218,.52); }
+#assessment .hz-cover { display: block; padding: 0; }
+#assessment .hz-ch { position: static; max-width: none; padding: 0; border: 0; font: 300 clamp(36px,4.5vw,64px)/1.08 var(--f-display); letter-spacing: -.04em; color: var(--star); }
+#assessment .hz-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 30px 48px; margin: 64px auto 0; max-width: 1000px; text-align: left; border: 0; }
+#assessment .hz-item { display: flex; flex-direction: row; align-items: center; gap: 16px; min-height: 54px; padding: 0; background: none; border: 0; border-radius: 0; }
+#assessment .hz-item:last-child { grid-column: auto; }
+#assessment .hz-t { font: 400 18px/1.4 var(--f-text); letter-spacing: -.02em; color: rgba(233,228,218,.78); }
+#assessment .hz-ic { flex: none; width: 1em; overflow: hidden; font: 300 26px/1 "Yoda Horizon Icons"; font-feature-settings: "liga"; color: var(--gold); background: none; }
+#assessment.hz-story .hz-scene :is(.hz-ch,.hz-item) { padding: 0; }
+#assessment .hz-paths { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; border: 0; text-align: left; }
+#assessment .hz-path, #assessment .hz-path + .hz-path { display: block; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+#assessment .hz-path-body { display: grid; grid-template-columns: minmax(0,1fr) 150px; gap: 24px; align-items: start; min-height: 230px; }
+#assessment .hz-path-copy { min-width: 0; }
+#assessment .hz-pt { font: 300 clamp(32px,3.15vw,48px)/1.08 var(--f-display); letter-spacing: -.035em; color: var(--star); }
+#assessment .hz-path-gender { display: block; }
+#assessment .hz-pd { margin-top: 24px; font: 400 17px/1.6 var(--f-text); color: rgba(233,228,218,.58); }
+#assessment .hz-path-visual { position: relative; width: 100%; height: 230px; margin: 0; overflow: hidden; }
+#assessment .hz-path-visual img { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; object-fit: contain; transform: none; mix-blend-mode: lighten; }
+#assessment .hz-closing { max-width: 900px; margin: 0 auto; font: 300 clamp(32px,3.5vw,50px)/1.18 var(--f-display); letter-spacing: -.035em; text-wrap: balance; color: var(--star); }
+#assessment .hz-offer { display: flex; flex-direction: column; align-items: center; gap: 0; width: 100%; max-width: none; margin: 48px auto 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--star); text-align: center; }
+#assessment.hz-story .hz-scene .hz-offer { padding: 0; gap: 0; }
+#assessment .hz-oc { display: contents; }
+#assessment .hz-ot { order: 1; font: 400 20px/1.4 var(--f-display); color: rgba(233,228,218,.68); letter-spacing: -.02em; }
+#assessment .hz-price { order: 2; display: grid; grid-template-columns: auto auto; grid-template-areas: 'ol ol' 'was now'; justify-content: center; align-items: baseline; gap: 12px 20px; margin-top: 24px; text-align: center; }
+#assessment .hz-ol { grid-area: ol; justify-self: center; font: 400 12px/1.3 var(--f-text); letter-spacing: .04em; color: var(--gold); }
+#assessment .hz-was { grid-area: was; font: 400 20px/1 var(--f-text); color: rgba(233,228,218,.4); }
+#assessment .hz-now { grid-area: now; font: 300 clamp(56px,5.3vw,76px)/1 var(--f-display); letter-spacing: -.04em; color: var(--gold); }
+#assessment .hz-cta { order: 3; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-width: 260px; height: 56px; padding: 0 28px; margin-top: 32px; border: 0; border-radius: 16px; background: var(--gold); color: var(--void); font: 400 15px/1.4 var(--f-text); cursor: pointer; transition: background-color .3s ease; }
+#assessment .hz-cta:hover { background: #edd0a9; }
+#assessment .hz-cta:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+#assessment .hz-od { order: 4; margin-top: 18px !important; max-width: 360px; font: 400 14px/1.5 var(--f-text); color: rgba(233,228,218,.5); }
+#assessment.is-story-animated { height: var(--horizon-height); }
+#assessment.is-story-animated .hz-stage { position: sticky; top: 0; height: var(--horizon-screen); overflow: hidden; }
+#assessment.is-story-animated .hz-scene { position: absolute; inset: 0; min-height: 0; opacity: 0; will-change: opacity,transform; pointer-events: none; transition: opacity .45s ease, transform .55s cubic-bezier(.22,1,.36,1); }
+#assessment.is-story-animated .hz-scene.is-current { pointer-events: auto; }
+@media (max-width: 1100px) {
+  #assessment .hz-list { gap: 24px 32px; }
+  #assessment .hz-paths { gap: 40px; }
+  #assessment .hz-path-body { grid-template-columns: minmax(0,1fr) 115px; gap: 16px; }
+  #assessment .hz-path-visual { height: 200px; }
+}
+@media (max-width: 759px) {
+  #assessment .hz-scene { min-height: 0; padding: 88px 24px; }
+  #assessment .hz-h { font-size: clamp(40px,9vw,64px); }
+  #assessment .hz-intro { margin-top: 32px; }
+  #assessment .hz-lede { font-size: 17px; }
+  #assessment .hz-list { grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+  #assessment .hz-item { align-items: flex-start; gap: 12px; }
+  #assessment .hz-item:last-child { grid-column: 1 / -1; }
+  #assessment .hz-t { font-size: 15px; }
+  #assessment .hz-ic { font-size: 22px; }
+  #assessment .hz-paths { grid-template-columns: 1fr; gap: 64px; }
+  #assessment .hz-path-body { grid-template-columns: minmax(0,1fr) 110px; align-items: center; min-height: 0; }
+  #assessment .hz-pt { font-size: 34px; }
+  #assessment .hz-pd { font-size: 16px; margin-top: 20px; }
+  #assessment .hz-offer { margin-top: 40px; }
+  #assessment .hz-cta { width: auto; align-self: center; min-width: 250px; }
+}
+@media (forced-colors: active) { #assessment .hz-h { background: none; color: CanvasText; } }

@@ -1,0 +1,2 @@
+Marcellus (Astigmatic) and Jost (Owen Earl / indestructible type) are licensed under the SIL Open Font License 1.1
+(https://openfontlicense.org). Files here are the latin and latin-ext subsets served by Google Fonts, self-hosted.

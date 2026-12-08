@@ -1,0 +1,44 @@
+/* 17 Nov: privacy, terms and thank-you pages on the site theme (white, ink, DM Mono, capitals for headings, square). */
+@font-face{font-family:Inter;src:url("/yesterday/assets/fonts/inter-latin-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url("/yesterday/assets/fonts/inter-tight-latin-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
+html, body { background: #fff !important; color: #141414 !important; }
+body, body * { font-family: "Inter", "Helvetica Neue", Arial, sans-serif !important; }
+body :is(h1, h2, h3), body :is(h1, h2, h3) * { font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif !important; text-transform: none !important; font-weight: 400 !important; letter-spacing: -.02em !important; color: #141414 !important; }
+body h1, body h1 * { font-size: clamp(28px, 2.9vw, 44px) !important; line-height: 1.18 !important; color: #141414 !important; }
+body h2 { font-size: 22px !important; line-height: 1.4 !important; margin-top: 44px !important; }
+body :is(p, li) { color: #46433f !important; font-size: 15px !important; line-height: 1.7 !important; }
+body .eyebrow { display: none !important; }
+body .lead { font-size: 16px !important; color: #141414 !important; }
+body .updated { color: #6b665f !important; font-size: 12.5px !important; text-transform: uppercase; letter-spacing: .08em; }
+body :is(.legal-header, header) { background: #fff !important; border-bottom: 1px solid rgba(20, 20, 20, .1) !important; position: sticky; top: 0; z-index: 5; min-height: 56px; }
+body :is(.legal-header, header) img { filter: brightness(0) !important; width: 176px !important; height: auto !important; }
+body :is(.legal-header, header) a:first-child { display: inline-flex; align-items: center; min-height: 44px; }
+body :is(.back, .home-button) { background: #141414 !important; color: #fff !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; text-transform: uppercase !important; letter-spacing: .08em !important; font-size: 12px !important; min-height: 44px !important; padding: 0 20px !important; display: inline-flex !important; align-items: center !important; }
+body main a:not(.back):not(.home-button) { color: #141414 !important; text-underline-offset: 4px; }
+body :is(.legal-footer, footer) { background: #faf9f6 !important; color: #46433f !important; border-top: 1px solid rgba(20, 20, 20, .1) !important; }
+body :is(.legal-footer, footer) :is(p, span, a) { color: #46433f !important; font-size: 12.5px !important; text-transform: uppercase; letter-spacing: .06em; }
+body .ft-social-link { border-radius: 0 !important; color: #141414 !important; background: #efede9 !important; opacity: .45; }
+body .legal-next a { display: inline-flex; align-items: center; min-height: 44px; }
+body *:not(svg):not(svg *) { border-radius: 0 !important; }
+/* thank-you: calm cream card, no stock photo */
+body .cinema { display: none !important; }
+body .confirmation { background: #f3efe8 !important; color: #141414 !important; padding: clamp(32px, 6vw, 72px) !important; max-width: 640px; margin: 0 auto !important; text-align: left !important; }
+body .confirmation h1 span { color: #46433f !important; }
+body .check :is(.check-ring, .check-tick) { stroke: #141414 !important; }
+body .check .check-track { stroke: rgba(20, 20, 20, .15) !important; }
+body main { background: #fff !important; }
+body:has(.confirmation) main { min-height: calc(100svh - 190px); display: grid; align-items: center; padding: 48px 20px !important; }
+body:has(.confirmation) header { position: static !important; padding: 0 20px !important; display: flex; align-items: center; }
+a:focus-visible, button:focus-visible { outline: 2px solid #141414 !important; outline-offset: 3px !important; }
+/* touch targets */
+body :is(.legal-footer, footer, main) a { display: inline-flex; align-items: center; min-height: 44px; }
+body main p a { display: inline; min-height: 0; padding: 12px 0; }
+/* thank-you: card centred, square button */
+body:has(.confirmation) main { justify-items: center !important; }
+body .confirmation { position: static !important; transform: none !important; width: min(640px, 100%) !important; }
+body .home-button { border-radius: 0 !important; margin-top: 12px; }
+body .confirmation h1 { margin: 20px 0 16px !important; }
+html body:has(.confirmation) main { display: flex !important; justify-content: center !important; align-items: center !important; padding: 48px 20px !important; }
+html body:has(.confirmation) main .confirmation { width: min(640px, 100%) !important; max-width: 640px !important; }
+html body main .home-button, html body .legal-header .back { border-radius: 0 !important; background: #141414 !important; color: #fff !important; }
+html body main .home-button:hover, html body .legal-header .back:hover { background: #2f2c29 !important; }

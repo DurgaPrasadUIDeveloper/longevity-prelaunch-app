@@ -1,0 +1,16 @@
+/* 18 Nov (Sudhakar call): DNA Decoder Comprehensive full width with the gene image; text on the plain beige at the left. */
+html body:not(#_):not(#_) #beyond .bh-dna { position: relative; width: 100vw; margin: clamp(40px, 5vw, 72px) 0 clamp(56px, 6vw, 96px) calc(50% - 50vw); overflow: hidden; background: #d8c9b5; text-align: left; }
+html body:not(#_):not(#_) #beyond .bh-dna-fig, html body:not(#_):not(#_) #beyond .bh-dna-fig img { display: block !important; width: 100%; height: auto; margin: 0; } /* beats no-photos-1117.css (data-photos="off") */
+html body:not(#_):not(#_) #beyond .bh-dna-fig img { aspect-ratio: 2560 / 1100; min-height: 460px; object-fit: cover; object-position: 62% 50%; }
+html body:not(#_):not(#_) #beyond .bh-dna-copy { position: absolute; top: 50%; left: max(var(--site-gutter, 40px), calc((100vw - 1200px) / 2)); transform: translateY(-50%); max-width: min(440px, 38vw); color: #0e0e0f; }
+html body:not(#_):not(#_) #beyond .bh-dna-copy h3 { margin: 0 0 16px; font-family: var(--f-display, inherit); font-weight: 400; font-size: clamp(30px, 3vw, 48px) !important; line-height: 1.08 !important; letter-spacing: -.02em; color: #0e0e0f; }
+html body:not(#_):not(#_) #beyond .bh-dna-copy p { margin: 0 0 28px; max-width: 34ch; font-family: var(--f-text, inherit); font-size: clamp(15px, 1.1vw, 17px) !important; line-height: 1.55 !important; color: rgba(14, 14, 15, .74); }
+html body:not(#_):not(#_) #beyond .bh-dna-cta { margin: 0 !important; display: inline-flex !important; }
+@media (max-width: 767px) {
+  html body:not(#_):not(#_) #beyond .bh-dna { width: auto; margin: 32px 0 48px; background: none; }
+  html body:not(#_):not(#_) #beyond .bh-dna-fig img { aspect-ratio: 4 / 5; min-height: 0; object-position: 50% 50%; }
+  html body:not(#_):not(#_) #beyond .bh-dna-copy { position: static; transform: none; max-width: none; padding: 20px 0 0; }
+}
+/* the global type scale pins every h3 to 22px (44x :not); the full-width DNA band uses the feature size instead */
+html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #beyond .bh-dna-copy h3 { font-size: clamp(30px, 2.8vw, 44px) !important; line-height: 1.1 !important; }
+@media (max-width: 767px) { html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #beyond .bh-dna-copy h3 { font-size: 28px !important; } }

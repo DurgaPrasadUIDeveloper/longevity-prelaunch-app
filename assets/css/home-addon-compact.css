@@ -1,0 +1,37 @@
+/* Centred single-card carousel over a light brand-gold wash. */
+html[data-s2] body #quiet-story.da.da-direct #beyond {
+ width:calc(100% + 2 * var(--site-gutter)); margin-left:calc(-1 * var(--site-gutter));
+ padding:var(--site-section-pad) var(--site-gutter) 64px !important; border:0;
+ background:linear-gradient(180deg,#f4f2ed 0%,#f5efe3 40%,#f0e4d1 100%);
+}
+html[data-s2] body #quiet-story.da.da-direct #beyond .bh-head { display:block; text-align:center; }
+html[data-s2] body #quiet-story.da.da-direct #beyond .bh-h { width:auto; max-width:none; margin:0 auto; text-align:center; }
+html[data-s2] body #quiet-story.da.da-direct #beyond .bh-intro { width:auto; max-width:56ch; margin:20px auto 0; text-align:center; }
+html[data-s2] body #quiet-story.da.da-direct #beyond .bh-col { width:100%; max-width:520px; margin:32px auto 0; }
+html[data-s2] body #quiet-story.da.da-direct #beyond .yl-addon-gallery {
+ display:flex !important; grid-template-columns:none !important; grid-auto-columns:auto; align-items:stretch;
+ gap:0 !important; width:100%; margin:0 !important; padding:0 !important; overflow-x:auto !important; overflow-y:hidden;
+ scroll-snap-type:x mandatory; scroll-padding:0; overscroll-behavior-x:contain; border-radius:var(--site-card-radius);
+ scrollbar-width:none;
+}
+html[data-s2] body #quiet-story.da.da-direct #beyond .yl-addon-card { flex:0 0 100%; width:100%; height:560px; min-height:560px; scroll-snap-align:start; scroll-snap-stop:always; }
+#beyond .bh-carousel-controls { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:18px; }
+#beyond .bh-carousel-dots { display:flex; align-items:center; justify-content:center; gap:0; }
+#beyond .bh-carousel-dot { display:grid; place-items:center; border:0; background:transparent; width:32px; height:44px; padding:0; cursor:pointer; }
+#beyond .bh-carousel-dot::before { content:''; width:7px; height:7px; border-radius:10px; background:#b8aa95; transition:width .25s ease,background-color .25s ease; }
+#beyond .bh-carousel-dot[aria-current="true"]::before { width:23px; background:#25221d; }
+#beyond .bh-carousel-toggle { display:grid; place-items:center; width:44px; height:44px; padding:0; border:1px solid rgba(14,14,15,.18); border-radius:50%; background:transparent; color:#25221d; cursor:pointer; }
+#beyond .bh-carousel-toggle svg { width:18px; height:18px; }
+#beyond .bh-carousel-controls button:focus-visible { outline:2px solid #806039; outline-offset:2px; }
+html[data-s2] body #quiet-story.da.da-direct #beyond .qs-more { display:flex; align-items:center; justify-content:center; gap:16px; width:fit-content; margin:22px auto 0; padding:16px 26px; min-height:56px; border:0; background:#0e0e0f; color:#f4f2ed; border-radius:var(--site-small-radius); }
+html[data-s2] body #quiet-story.da.da-direct #beyond .qs-more:hover { background:#302b24; }
+/* Finish the wash flush against Care's matching background. */
+html[data-s2] body #quiet-story.da.da-direct .da-stage { padding-bottom:0 !important; }
+@media(max-width:767px) {
+ html[data-s2] body #quiet-story.da.da-direct #beyond .bh-col { margin-top:28px; }
+ html[data-s2] body #quiet-story.da.da-direct #beyond .yl-addon-card { height:480px; min-height:480px; }
+ #beyond .bh-carousel-controls { gap:8px; }
+ #beyond .bh-carousel-dot { width:28px; }
+}
+@media(prefers-reduced-motion:reduce) { #beyond .bh-carousel-dot::before { transition:none; } }
+html[data-s2] body #quiet-story.da.da-direct .da-board { padding-bottom:0 !important; }

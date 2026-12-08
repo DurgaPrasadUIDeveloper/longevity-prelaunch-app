@@ -1,0 +1,178 @@
+/* Page rhythm, 30 Oct 2026.
+ * The hero and quiet story are the reference and deliberately stay untouched.
+ * Display: Inter Tight 300; card titles: Inter Tight 400; body: Inter 400.
+ */
+:root {
+  --yl-content: 1120px;
+  --yl-edge: clamp(24px, 6vw, 88px);
+  --yl-inset: max(var(--yl-edge), calc((100vw - var(--yl-content)) / 2));
+  --yl-section: clamp(96px, 8.75vw, 128px);
+  --yl-group: clamp(48px, 5vw, 64px);
+  --yl-title: clamp(40px, 5.3125vw, 76px);
+  --yl-card-title: clamp(26px, 2.2vw, 32px);
+  --yl-statement: clamp(28px, 3.4vw, 48px);
+  --yl-lead: 18px;
+  --yl-body: 16px;
+  --yl-small: 14px;
+  --yl-copy-gap: 20px;
+  --yl-card-pad: 24px;
+  --yl-card-gap: 18px;
+}
+
+/* One content edge and equal section breathing room after the opening story. */
+#assessment, #beyond, #care, #myhealth {
+  padding-block: var(--yl-section);
+  padding-inline: var(--yl-inset);
+}
+#centre { padding-inline: var(--yl-inset); }
+/* Footer spans the navbar's content edges, including its mobile breakpoints. */
+#footer { padding-inline: var(--yl-nav-inset, 40px); }
+#assessment .hz-wrap, #beyond .bh-wrap, #care .cf-wrap {
+  width: 100%;
+  max-width: var(--yl-content);
+  margin-inline: auto;
+}
+#beyond .bh-wrap, #care .cf-head { column-gap: var(--yl-group); }
+
+/* Shared heading scale: preserve each section's colour and composition. */
+#assessment .hz-h, #beyond .bh-h, #care .cf-h,
+#centre .ct-h, #myhealth .mh-h {
+  font: 300 var(--yl-title)/1.08 var(--f-display);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+#assessment .hz-h { margin-top: 20px; }
+#assessment .hz-name {
+  font: 400 var(--yl-small)/1.5 var(--f-text);
+  letter-spacing: -.01em;
+}
+#assessment :is(.hz-pt, .hz-ch, .hz-ot), #beyond .bh-t,
+#care .cf-t, #myhealth .mh-ct {
+  font: 400 var(--yl-card-title)/1.12 var(--f-display);
+  letter-spacing: -.03em;
+}
+#assessment .hz-closing {
+  font: 300 var(--yl-statement)/1.16 var(--f-display);
+  letter-spacing: -.03em;
+}
+#assessment .hz-now {
+  font: 300 var(--yl-title)/1.08 var(--f-display);
+  letter-spacing: -.04em;
+}
+
+/* Lead paragraphs follow the hero; supporting copy follows the quiet cards. */
+#assessment .hz-lede, #beyond .bh-intro, #care .cf-intro,
+#centre .ct-lead, #myhealth .mh-lead {
+  font: 400 var(--yl-lead)/1.5 var(--f-text);
+  letter-spacing: -.01em;
+  text-wrap: pretty;
+}
+#assessment :is(.hz-sub, .hz-pd, .hz-t), #beyond .bh-d,
+#care .cf-d, #myhealth .mh-cd, #footer :is(.ft-loc, .ft-contact p, .ft-nav a) {
+  font: 400 var(--yl-body)/1.5 var(--f-text);
+  letter-spacing: -.01em;
+  text-wrap: pretty;
+}
+#beyond .bh-intro, #centre .ct-lead, #myhealth .mh-lead { margin-top: 20px; }
+#assessment .hz-sub { margin-top: 16px; }
+#assessment .hz-pd, #myhealth .mh-cd { margin-top: var(--yl-copy-gap); }
+/* Earlier variant files mark these margins important. Keep one shared value. */
+#beyond .bh-d, #care .cf-d { margin-top: var(--yl-copy-gap) !important; }
+#assessment .hz-od, #care .cf-note, #myhealth .mh-note {
+  font: 400 var(--yl-small)/1.5 var(--f-text);
+  letter-spacing: -.01em;
+}
+#assessment .hz-od { margin-top: 16px !important; }
+#assessment :is(.hz-was, .hz-ol), #beyond .bh-tags, #care .cf-tags { letter-spacing: normal; }
+#beyond .bh-tags li, #care .cf-tags li {
+  font: 400 13px/1.4 var(--f-text);
+  letter-spacing: 0;
+}
+
+/* Repeated groups use the same gaps and inset, without changing their layout. */
+#assessment .hz-cover, #assessment .hz-closing, #assessment .hz-offer,
+#care .cf-list, #myhealth .mh-rail { margin-top: var(--yl-group); }
+#assessment .hz-path { padding: var(--yl-card-pad); }
+html[data-hz="2"] #assessment :is(.hz-ch, .hz-item) { padding: var(--yl-card-pad); }
+#assessment .hz-path-body { gap: var(--yl-card-pad); }
+html[data-of="4"] #assessment .hz-offer { padding-block: 40px; column-gap: 32px; }
+#beyond .bh-item { padding-block: 32px; }
+#care .cf-list { gap: var(--yl-card-gap); }
+#care .cf-body { padding: var(--yl-card-pad); }
+#care .cf-tags { margin-top: 20px !important; }
+#care .cf-note { margin-top: 32px !important; }
+
+/* The centre remains a full-height image; its copy shares the page's rhythm. */
+#centre { padding-block: var(--yl-section); }
+#centre .ct-inner { width: 100%; max-width: var(--yl-content); margin-inline: auto; row-gap: 24px; }
+#centre .ct-copy { max-width: 760px; }
+#centre .ct-lead { max-width: 680px; }
+
+/* Preserve the carousel's edge-to-edge scroll and align its first card. */
+#myhealth { --mh-gap: var(--yl-card-gap); }
+#myhealth .mh-head { gap: 32px; }
+#myhealth .mh-head > div:first-child { min-width: 0; max-width: 760px; }
+#myhealth .mh-lead { max-width: 680px; }
+#myhealth .mh-rail { margin-right: calc(-1 * var(--yl-inset)); }
+#myhealth .mh-track { padding-right: var(--yl-inset); }
+#myhealth .mh-ct { margin-top: 24px; }
+#myhealth .mh-foot { margin-top: var(--yl-group); padding-top: 24px; }
+
+#assessment .hz-cta, #myhealth .mh-cta, #footer .ft-cta {
+  min-height: 52px;
+  padding-inline: 24px;
+  font: 400 14px/1.2 var(--f-text);
+  letter-spacing: 0;
+}
+#footer { padding-top: var(--yl-section); padding-bottom: 32px; }
+#footer .ft-main { gap: var(--yl-group); }
+#footer .ft-loc { margin-top: 16px; }
+#footer .ft-ch { font: 500 14px/1.5 var(--f-text); letter-spacing: 0; margin-bottom: 12px; }
+#footer .ft-copy { font: 400 13px/1.5 var(--f-text); letter-spacing: 0; }
+
+@media (max-width: 1023px) {
+  :root { --yl-section: 96px; --yl-group: 48px; --yl-card-gap: 16px; }
+  #assessment .hz-intro { margin-top: 32px; }
+}
+@media (max-width: 759px) {
+  :root {
+    --yl-edge: 24px;
+    --yl-section: 72px;
+    --yl-group: 40px;
+    --yl-title: clamp(34px, 8.2vw, 44px);
+    --yl-card-title: 25px;
+    --yl-statement: 28px;
+    --yl-lead: 16px;
+    --yl-body: 14px;
+    --yl-small: 13px;
+    --yl-copy-gap: 8px;
+    --yl-card-pad: 20px;
+    --yl-card-gap: 12px;
+  }
+  #assessment .hz-h, #beyond .bh-intro, #centre .ct-lead, #myhealth .mh-lead { margin-top: 16px; }
+  #assessment .hz-intro { margin-top: 24px; }
+  html[data-hz="2"] #assessment :is(.hz-ch, .hz-item) { padding: 20px 16px; }
+  #assessment .hz-ch { font-size: 23px; }
+  #assessment .hz-path-body { grid-template-columns: minmax(0, 1fr) clamp(72px, 20vw, 110px); gap: 16px; }
+  #assessment .hz-od { margin-top: 12px !important; }
+  #beyond .bh-item { padding-block: 24px; }
+  #care .cf-head { gap: 24px; }
+  #care .cf-tags { margin-top: 16px !important; }
+  #myhealth .mh-ct { margin-top: 20px; }
+  #footer { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 374px) {
+  :root { --yl-edge: 16px; --yl-card-title: 23px; --yl-card-pad: 16px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #centre { padding-block: 48px; }
+}
+
+/* Footer copy supplied 30 October; inherits the shared navbar side inset. */
+#footer .ft-tagline { margin: 24px 0 0; max-width: 24em; font: 400 clamp(20px, 2vw, 26px)/1.3 var(--f-display); letter-spacing: -.02em; }
+#footer .ft-group { margin: 16px 0 0; font: 400 14px/1.5 var(--f-text); color: rgba(14,14,15,.64); }
+#footer address { max-width: 18em; margin: 0; font: 400 var(--yl-body)/1.5 var(--f-text); color: rgba(14,14,15,.72); }
+#footer .ft-policy-links { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; }
+#footer .ft-policy-links a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(14,14,15,.72); font: 400 13px/1.5 var(--f-text); text-decoration: none; text-underline-offset: 4px; }
+#footer .ft-policy-links a:hover { color: var(--void); text-decoration: underline; }
+#footer .ft-policy-links a:focus-visible { outline: 2px solid var(--void); outline-offset: 4px; }

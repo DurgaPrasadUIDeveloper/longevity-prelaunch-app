@@ -1,0 +1,6 @@
+/* 17 Nov (Shali: jerks scrolling from "Your Horizon. Your next 90 days." to the footer).
+   Cause, measured in Chrome at 120 Hz: the My Health scroll drift (myhealth-showcase.js writes
+   --mh-device-y / --mh-float-y / --mh-float-scale every frame, which re-renders the phone screens
+   and the frosted floating card). With the drift held still: My Health 28 of 68 late frames -> 0 of 160.
+   The phone and floating card now sit at their resting position. Delete this file's <link> to bring the drift back. */
+#myhealth.mh-pastel * { --mh-device-y: 0px !important; --mh-float-y: 0px !important; --mh-float-scale: 1 !important; }

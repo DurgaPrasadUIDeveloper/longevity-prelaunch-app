@@ -1,0 +1,19 @@
+/* Centred hero copy with the same restrained gradient as the introduction. */
+.hero .hero-inner { align-items: center; text-align: center; }
+.hero .hero-foot { width: 100%; align-items: center; }
+.hero #hero-h { width: 100%; max-width: 12em; text-align: center; text-wrap: balance; }
+.hero .hero-foot .hero-text { max-width: 680px; margin: 20px auto 0; text-align: center; text-wrap: balance; }
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .hero #hero-h {
+    padding-bottom: .16em;
+    margin-bottom: -.16em;
+    background-image: linear-gradient(115deg, var(--star) 12%, #E8D7BE 58%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+@media (forced-colors: active) {
+  .hero #hero-h { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; }
+}

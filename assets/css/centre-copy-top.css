@@ -1,0 +1,22 @@
+/* 30 Oct (Shali): the centre's headline and line sit in the top area of the image instead of on the fade at the bottom.
+   Desktop/tablet: top left, over the dark timber wall, clear of the host and the walkthrough button. A soft Void wash from
+   the top left keeps them legible; the bottom still dissolves into Void (centre-retreat.css). Phone: the image is too narrow
+   for type over it, so the copy sits on Void just above the image. */
+#centre { position: relative; }
+#centre .ct-inner { position: absolute; top: clamp(112px, 10vw, 160px); left: 0; right: auto; width: auto; margin: 0; padding-inline: var(--yl-inset) 0;
+  align-items: flex-start; text-align: left; }
+#centre .ct-copy { width: min(440px, 34vw); max-width: none; margin: 0; }
+#centre .ct-h, #centre .ct-lead { margin-inline: 0; text-align: left; }
+#centre .ct-scrim {
+  background: radial-gradient(70% 60% at 0% 0%, rgba(14,14,15,.82) 0%, rgba(14,14,15,.55) 40%, rgba(14,14,15,0) 75%),
+              linear-gradient(180deg, transparent 52%, rgba(14,14,15,.28) 64%, rgba(14,14,15,.65) 78%, rgba(14,14,15,.94) 92%, var(--void) 100%); }
+@media (max-width: 759px) {
+  #centre { display: grid; grid-template-areas: "copy" "scene"; grid-template-columns: minmax(0,1fr); padding-top: 96px; }
+  #centre .ct-bg { grid-area: scene; }
+  #centre .ct-inner { position: static; grid-area: copy; padding: 0 16px 24px; }
+  #centre .ct-copy { width: 100%; }
+  #centre .ct-scrim { display: none; }
+  #centre .ct-bg::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(180deg, var(--void) 0%, rgba(14,14,15,0) 18%, rgba(14,14,15,0) 58%, rgba(14,14,15,.7) 82%, var(--void) 100%); }
+  #centre .ct-portal { position: relative; grid-area: scene; left: auto; top: auto; transform: none; place-self: center; margin: 0; }
+}

@@ -1,0 +1,30 @@
+/* Section 03, Physician review (27 Oct, refined, no image at Shali's request). A calm Starlight change of pace after
+   the dark assessment scene: a wide two-sentence headline, then one short paragraph and three brief statements side by
+   side. Void type, no Gold (it never sits on Starlight), normal flow, no motion. Everything is scoped to .review. */
+.review { position: relative; z-index: 7; background: var(--star); color: var(--void);
+  --rv-gap: clamp(24px, 3vw, 48px); --rv-line: rgba(14, 14, 15, 0.14);
+  padding: clamp(72px, 6vw, 88px) var(--m) clamp(80px, 7.5vw, 112px); }
+.review ::selection { background: var(--void); color: var(--star); }
+
+/* Wide opening headline, one sentence per line where it fits; same section-title scale as section 02, a step below the
+   hero headline. */
+.rv-h { margin: 0; font-size: clamp(32px, 3.4vw, 54px); line-height: 1.02; letter-spacing: -0.04em; color: var(--void); text-wrap: balance; }
+.rv-l { display: block; }
+
+/* Paragraph left, statements right, under a fine rule. */
+.rv-copy { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--rv-gap); align-items: start;
+  margin-top: clamp(40px, 4.5vw, 64px); padding-top: clamp(24px, 2.4vw, 32px); border-top: 1px solid var(--rv-line); }
+.rv-lead { grid-column: 1 / span 6; margin: 0; max-width: 22em; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.4; color: var(--void); text-wrap: pretty; }
+.rv-points { grid-column: 8 / -1; list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.rv-points li { position: relative; padding-left: 18px; font-size: 17px; line-height: 1.45; color: rgba(14, 14, 15, 0.74); }
+.rv-points li::before { content: ""; position: absolute; left: 1px; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: rgba(14, 14, 15, 0.4); }
+
+/* Phones: headline, paragraph, statements; height follows the content. */
+@media (max-width: 759px) {
+  .review { padding: 40px var(--m) calc(64px + env(safe-area-inset-bottom)); }
+  .rv-h { font-size: clamp(28px, 7.8vw, 32px); line-height: 1.06; }
+  .rv-copy { display: block; margin-top: 28px; padding-top: 22px; }
+  .rv-lead { font-size: 19px; }
+  .rv-points { margin-top: 20px; gap: 10px; }
+  .rv-points li { font-size: 16px; }
+}

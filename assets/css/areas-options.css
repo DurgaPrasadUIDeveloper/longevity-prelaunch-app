@@ -1,0 +1,65 @@
+/* 3 Nov (Shali): five icon-free styles for the nine assessment areas in section 2, for review. ?areas=1..5 (?areas=0 =
+   the current boxed tiles); a switcher shows while ?areas is in the address. Every style keeps the tap-to-open details
+   (the invisible button over each area) and works at every width. No highlight, no icons.
+   1 Outline pills   thin outlined pills, centred and wrapping.
+   2 Soft pills      quiet filled pills, no outline.
+   3 Dot line        one centred line of names separated by small dots.
+   4 Numbered        01-09 with each name, three even columns, no boxes.
+   5 Editorial       the names as one large light phrase, separated by slashes. */
+
+html[data-areas] #quiet-story.da.da-direct.quiet-story .quiet-areas .qa-ic { display: none !important; }
+html[data-areas] #quiet-story.da.da-direct.quiet-story .quiet-areas li,
+html[data-areas] #quiet-story.da.da-direct.quiet-story .quiet-areas li:hover { height: auto !important; min-height: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; transform: none !important; }
+html[data-areas] #quiet-story.da.da-direct.quiet-story .quiet-areas .qa-t { padding: 0; color: var(--star); white-space: nowrap; }
+html[data-areas] #quiet-story.da.da-direct.quiet-story .quiet-areas .ddr-area-open { border-radius: inherit; }
+
+/* 1 + 2 + 3: wrapping row, centred */
+html:is([data-areas="1"], [data-areas="2"], [data-areas="3"], [data-areas="5"]) #quiet-story.da.da-direct.quiet-story .quiet-areas {
+  display: flex !important; flex-wrap: wrap; justify-content: center; align-items: center; grid-template-columns: none !important; }
+
+/* 1 Outline pills */
+html[data-areas="1"] #quiet-story.da.da-direct.quiet-story .quiet-areas { gap: 10px !important; }
+html[data-areas="1"] #quiet-story.da.da-direct.quiet-story .quiet-areas li,
+html[data-areas="1"] #quiet-story.da.da-direct.quiet-story .quiet-areas li:hover { display: inline-flex !important; align-items: center; padding: 0 18px !important; height: 44px !important; border: 1px solid rgba(233, 228, 218, .24) !important; border-radius: 999px !important; }
+html[data-areas="1"] #quiet-story.da.da-direct.quiet-story .quiet-areas .qa-t { font: 400 15px/1 var(--f-text) !important; }
+
+/* 2 Soft pills */
+html[data-areas="2"] #quiet-story.da.da-direct.quiet-story .quiet-areas { gap: 8px !important; }
+html[data-areas="2"] #quiet-story.da.da-direct.quiet-story .quiet-areas li,
+html[data-areas="2"] #quiet-story.da.da-direct.quiet-story .quiet-areas li:hover { display: inline-flex !important; align-items: center; padding: 0 18px !important; height: 42px !important; border-radius: 999px !important; background: rgba(233, 228, 218, .07) !important; }
+html[data-areas="2"] #quiet-story.da.da-direct.quiet-story .quiet-areas .qa-t { font: 400 15px/1 var(--f-text) !important; color: rgba(233, 228, 218, .9); }
+
+/* 3 Dot line */
+html[data-areas="3"] #quiet-story.da.da-direct.quiet-story .quiet-areas { gap: 6px 0 !important; max-width: 60em; margin-inline: auto !important; }
+html[data-areas="3"] #quiet-story.da.da-direct.quiet-story .quiet-areas li { display: inline-flex !important; align-items: center; padding: 8px 0 !important; }
+html[data-areas="3"] #quiet-story.da.da-direct.quiet-story .quiet-areas li + li::before { content: ""; width: 4px; height: 4px; margin: 0 16px; border-radius: 50%; background: rgba(231, 192, 137, .7); }
+html[data-areas="3"] #quiet-story.da.da-direct.quiet-story .quiet-areas .qa-t { font: 400 17px/1.3 var(--f-text) !important; }
+
+/* 4 Numbered */
+html[data-areas="4"] #quiet-story.da.da-direct.quiet-story .quiet-areas { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0 40px !important; max-width: 860px; margin-inline: auto !important; counter-reset: qa; }
+html[data-areas="4"] #quiet-story.da.da-direct.quiet-story .quiet-areas li { display: flex !important; flex-direction: row !important; justify-content: flex-start !important; align-items: baseline; gap: 14px !important; padding: 14px 0 !important; text-align: left !important; counter-increment: qa; }
+html[data-areas="4"] #quiet-story.da.da-direct.quiet-story .quiet-areas li::before { content: counter(qa, decimal-leading-zero); font: 400 12px/1 var(--f-text); color: rgba(231, 192, 137, .8); letter-spacing: .04em; }
+html[data-areas="4"] #quiet-story.da.da-direct.quiet-story .quiet-areas .qa-t { font: 400 17px/1.3 var(--f-text) !important; white-space: normal; }
+@media (max-width: 600px) { html[data-areas="4"] #quiet-story.da.da-direct.quiet-story .quiet-areas { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0 20px !important; } }
+
+/* 5 Editorial */
+html[data-areas="5"] #quiet-story.da.da-direct.quiet-story .quiet-areas { gap: 4px 0 !important; max-width: 980px; margin-inline: auto !important; }
+html[data-areas="5"] #quiet-story.da.da-direct.quiet-story .quiet-areas li { display: inline-flex !important; align-items: baseline; padding: 4px 0 !important; }
+html[data-areas="5"] #quiet-story.da.da-direct.quiet-story .quiet-areas li + li::before { content: "/"; margin: 0 14px; font: 300 clamp(22px, 2.4vw, 34px)/1.2 var(--f-display); color: rgba(231, 192, 137, .55); }
+html[data-areas="5"] #quiet-story.da.da-direct.quiet-story .quiet-areas .qa-t { font: 300 clamp(22px, 2.4vw, 34px)/1.2 var(--f-display) !important; letter-spacing: -.025em; }
+
+@media (max-width: 600px) {
+  html:is([data-areas="1"], [data-areas="2"]) #quiet-story.da.da-direct.quiet-story .quiet-areas li { height: 40px !important; padding: 0 14px !important; }
+  html:is([data-areas="1"], [data-areas="2"]) #quiet-story.da.da-direct.quiet-story .quiet-areas .qa-t { font-size: 14px !important; }
+  html[data-areas="3"] #quiet-story.da.da-direct.quiet-story .quiet-areas li + li::before { margin: 0 10px; }
+  html[data-areas="3"] #quiet-story.da.da-direct.quiet-story .quiet-areas .qa-t { font-size: 15px !important; }
+}
+
+/* review switcher */
+.areas-switch { position: fixed; left: 50%; bottom: 16px; z-index: 60; transform: translateX(-50%); display: flex; gap: 4px; padding: 5px; border-radius: 999px;
+  background: rgba(14, 14, 15, .88); box-shadow: inset 0 0 0 1px rgba(233, 228, 218, .16), 0 10px 30px rgba(0, 0, 0, .3); font: 500 13px/1 var(--f-text); max-width: calc(100% - 16px); overflow-x: auto; }
+.areas-switch a { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; color: rgba(233, 228, 218, .75); text-decoration: none; white-space: nowrap; }
+.areas-switch a[aria-current] { background: var(--star); color: var(--void); }
+
+/* dot line + editorial: keep each separator on the same line as its name (older tile rules stack them) */
+html:is([data-areas="3"], [data-areas="5"]) #quiet-story.da.da-direct.quiet-story .quiet-areas li { flex-direction: row !important; justify-content: flex-start !important; gap: 0 !important; width: auto !important; }

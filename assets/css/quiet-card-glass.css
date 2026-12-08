@@ -1,0 +1,55 @@
+/* Gold glass (30 Oct, Shali): Starlight into Horizon Gold, with the same soft reflections and translucent edge. Void text. */
+.quiet-cards { position: relative; isolation: isolate; }
+.quiet-cards::before {
+  content: ''; position: absolute; inset: -30px -18px; z-index: -1; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 32%, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, #000 32%, transparent 72%);
+  background: radial-gradient(ellipse at 18% 30%, rgba(233,228,218,.11), transparent 48%),
+              radial-gradient(ellipse at 84% 82%, rgba(231,192,137,.07), transparent 46%);
+}
+.quiet-cards li {
+  position: relative; isolation: isolate; overflow: hidden;
+  border: 1px solid rgba(243,226,196,.45);
+  border-radius: 26px;
+  background: linear-gradient(135deg, rgba(231,192,137,0) 25%, rgba(231,192,137,.34) 100%), rgba(233,228,218,.93); /* subtle: Starlight with a soft gold wash */
+  color: var(--void);
+  -webkit-backdrop-filter: blur(32px) saturate(110%);
+  backdrop-filter: blur(32px) saturate(110%);
+  box-shadow: inset 0 1px 1px rgba(255,253,248,.65),
+              inset 0 -2px 3px rgba(255,253,248,.2), 0 16px 40px rgba(231,192,137,.08);
+}
+.quiet-cards li::before {
+  content: ''; position: absolute; inset: -30%; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 28% 20%, rgba(255,253,248,.38), transparent 52%),
+              radial-gradient(ellipse at 80% 90%, rgba(255,253,248,.16), transparent 48%);
+  transform: translate3d(var(--glass-x, 0px), var(--glass-y, 0px), 0);
+}
+.quiet-cards li::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  padding: 1px;
+  background: linear-gradient(140deg, rgba(255,253,248,.8), rgba(255,253,248,.06) 38%, rgba(255,253,248,.12) 65%, rgba(255,253,248,.55));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+.quiet-cards h3 { color: var(--void); }
+.quiet-cards p { color: rgba(14,14,15,.8); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .quiet-cards li { background: linear-gradient(135deg, #e9e4da 25%, #e8d4b5); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .quiet-cards li { background: #e8d9c2; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .quiet-cards li::before { display: none; }
+}
+@media (max-width: 759px) {
+  .quiet-cards li { border-radius: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quiet-cards li::before { transform: none; }
+}
+@media (forced-colors: active) {
+  .quiet-cards li { background: Canvas; border: 1px solid CanvasText; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .quiet-cards::before, .quiet-cards li::before, .quiet-cards li::after { display: none; }
+  .quiet-cards h3, .quiet-cards p { color: CanvasText; }
+}

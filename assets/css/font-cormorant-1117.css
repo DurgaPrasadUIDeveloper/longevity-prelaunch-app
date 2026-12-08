@@ -1,0 +1,91 @@
+/* 17 Nov (Shali): every font on the page is Cormorant Garamond (Google Fonts, OFL; self-hosted, latin + latin-ext so ₹ is
+   covered). Replaces the Romira Etoile try (its kerning pulled "space + a" back 0.43 em, so words ran together; that
+   file stays on disk unlinked). Icon fonts unchanged. To undo: remove this file's <link>.
+   Metrics: x-height .386 em, caps .625, ascent .924, descent .287. Inter's x-height is .546, so body and UI text use
+   font-size-adjust to read at a comfortable size; headings keep their set size (display serif). */
+/* latin-ext */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/cormorant-garamond/cormorant-garamond-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/cormorant-garamond/cormorant-garamond-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/cormorant-garamond/cormorant-garamond-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/cormorant-garamond/cormorant-garamond-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/cormorant-garamond/cormorant-garamond-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/cormorant-garamond/cormorant-garamond-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+* {
+  --f-display: "Cormorant Garamond", Georgia, "Times New Roman", serif !important;
+  --f-text: "Cormorant Garamond", Georgia, "Times New Roman", serif !important;
+  --f-label: "Cormorant Garamond", Georgia, "Times New Roman", serif !important;
+}
+/* :not(#_) x3 lifts these above the older id-heavy !important rules (site-audit-1104 etc.), whose font: shorthand
+   would otherwise reset font-size-adjust and leading. */
+html[lang] body:not(#_):not(#_):not(#_) { font-synthesis: none; }
+
+/* body copy and UI: larger optical size (x-height to .46 of the set size, about 1.19x), weight 500, open leading */
+html[lang] body:not(#_):not(#_):not(#_) :is(p, li, address, dd, dt, label, small, figcaption, blockquote, td, th, a, button, summary, input, select, textarea):not(.mh-media *) {
+  font-size-adjust: ex-height .46 !important; font-weight: 500 !important; letter-spacing: .005em !important;
+}
+html[lang] body:not(#_):not(#_):not(#_) :is(p, li, address, dd, dt, label, small, figcaption, blockquote, td, th):not(.mh-media *) { line-height: 1.55 !important; }
+html[lang] body:not(#_):not(#_):not(#_) :is(button, a.hero-assess, a.qs-more, .btn, .hdr-cta, .cf-register, .pg-cta):not(.mh-media *) { line-height: 1.15 !important; font-weight: 600 !important; letter-spacing: .01em !important; }
+
+/* headings: natural size, weight 400 for the large display lines, 500 for card titles; leading for caps .625 + descenders */
+html[lang] body:not(#_):not(#_):not(#_) :is(h1, h2, .display, .neo-word), html[lang] body:not(#_):not(#_):not(#_) #hero-h * { font-size-adjust: none !important; font-weight: 400 !important; letter-spacing: -.005em !important; line-height: 1.04 !important; }
+html[lang] body:not(#_):not(#_):not(#_) :is(h3, h4) { font-size-adjust: none !important; font-weight: 500 !important; letter-spacing: 0 !important; line-height: 1.12 !important; }
+html[lang] body:not(#_):not(#_):not(#_) :is(.quiet-subhead, .ft-tagline) { font-size-adjust: none !important; font-weight: 400 !important; letter-spacing: 0 !important; line-height: 1.2 !important; }
+html[lang] body:not(#_):not(#_):not(#_) #faq summary, html[lang] body:not(#_):not(#_):not(#_) #faq summary * { font-size-adjust: none !important; font-weight: 500 !important; letter-spacing: 0 !important; line-height: 1.3 !important; }
+html[lang] body:not(#_):not(#_):not(#_) h2.ft-ch { font-size-adjust: ex-height .46 !important; font-weight: 600 !important; line-height: 1.3 !important; }
+
+/* one-line strips keep a single line */
+html[lang] body:not(#_):not(#_):not(#_) #top .hero-facts li { line-height: 1.3 !important; }
+html[lang] body:not(#_):not(#_):not(#_) .ann-short { font-size-adjust: ex-height .46 !important; font-weight: 500 !important; line-height: 1 !important; }
+html[lang] body:not(#_):not(#_):not(#_) b { line-height: 1 !important; }
+
+/* capital-letter labels keep their wide spacing */
+html[lang] body:not(#_):not(#_):not(#_) #care .care-story-nav button { letter-spacing: .12em !important; font-weight: 600 !important; }
+@media (max-width: 767px) { html[lang] body:not(#_):not(#_):not(#_) #care .care-story-nav button { letter-spacing: .05em !important; font-size: 11px !important; } }

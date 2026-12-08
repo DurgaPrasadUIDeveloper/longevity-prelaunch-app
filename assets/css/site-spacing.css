@@ -1,0 +1,106 @@
+/* Shared page rhythm, measured against Neko's public site on 4 Nov 2026.
+   Outer gutters: 40px desktop / 20px phone. Major section separation:
+   200px desktop / 100px phone (100px / 50px on each adjacent section).
+   Copy columns stay bounded; full-bleed heroes retain their scroll geometry. */
+:root {
+  --site-gutter: 40px;
+  --site-section-pad: 100px;
+  --site-group-gap: 64px;
+  --yl-inset: var(--site-gutter);
+  --yl-edge: var(--site-gutter);
+  --yl-nav-inset: var(--site-gutter);
+  --yl-section: var(--site-section-pad);
+  --yl-group: var(--site-group-gap);
+}
+@media (max-width: 767px) {
+  :root {
+    --site-gutter: 20px;
+    --site-section-pad: 50px;
+    --site-group-gap: 40px;
+  }
+}
+
+/* Homepage: one outer frame, with no nested second gutter. */
+html #quiet-story.da.da-direct .da-board {
+  width: calc(100% - 2 * var(--site-gutter));
+  max-width: none;
+  margin-inline: auto;
+  padding-block: var(--site-section-pad);
+}
+#care.cf { padding-block: var(--site-section-pad) !important; }
+#programs.pg { padding-block: var(--site-section-pad); }
+#care .cf-wrap, #programs .pg-wrap {
+  width: 100% !important;
+  max-width: none !important;
+  padding-inline: var(--site-gutter) !important;
+}
+#myhealth, #about, #faq { padding: var(--site-section-pad) var(--site-gutter); }
+#myhealth .mh-connected, #myhealth .mh-head, #about .yl-about-inner,
+#faq .faq-list { max-width: none; }
+#faq .faq-list { margin-inline: 0; }
+#faq .faq-list p { max-width: 72ch; }
+#care .cf-list, #programs .pg-list, #myhealth .mh-rail { margin-top: var(--site-group-gap); }
+#about h2 { margin-bottom: var(--site-group-gap); }
+#faq .faq-h { margin-bottom: var(--site-group-gap); }
+#top .hero-inner, #final-cta { padding-inline: var(--site-gutter); }
+#footer { padding: var(--site-section-pad) var(--site-gutter) max(32px, env(safe-area-inset-bottom)); }
+
+/* Keep the compact floating homepage header; align its opening state to the page. */
+body:not(.yl-detail-page) .masthead:not(.has-bar) .hdr { margin-inline: var(--site-gutter); }
+
+/* Diagnostics: content, footer and carousel share the same starting edge. */
+.yl-detail-page { --dd-section-space: var(--site-section-pad); }
+.yl-detail-page .dd-wrap:not(.dd-hero) {
+  width: calc(100% - 2 * var(--site-gutter));
+  max-width: none;
+  margin-inline: auto;
+}
+.yl-detail-page :is(.dd-section, .dd-next) { padding-block: var(--site-section-pad); }
+.yl-detail-page .dd-section + .dd-section { padding-top: var(--site-section-pad); }
+.yl-detail-page .dd-section-head { margin-bottom: var(--site-group-gap); }
+.yl-detail-page .dd-nav > .dd-wrap { padding-inline: 0; }
+.yl-detail-page #diagnostic-addons { width: 100%; }
+.yl-detail-page .dd-addon-list {
+  padding-inline: var(--site-gutter);
+  scroll-padding-inline: var(--site-gutter);
+}
+.yl-detail-page #diagnostic-addons .dd-section-head,
+.yl-detail-page #diagnostic-addons > .dd-note { padding-inline: var(--site-gutter); }
+.yl-detail-page .masthead .hdr,
+.yl-detail-page .masthead.has-bar .hdr { margin-inline: var(--site-gutter); }
+.yl-detail-page .dd-footer { padding-block: var(--site-section-pad) 40px; }
+.yl-detail-page .dd-next { margin-bottom: 0; }
+
+/* Legal pages keep their reading measure inside the same outer gutter. */
+body:has(.legal-header) { --edge: var(--site-gutter); }
+body:has(.legal-header) main {
+  width: calc(100% - 2 * var(--site-gutter));
+  max-width: 760px;
+  margin: var(--site-section-pad) auto;
+}
+@media (max-width: 767px) {
+  .masthead.has-bar .hdr { margin-inline: var(--site-gutter); }
+  .yl-detail-page .dd-nav a { padding-inline: 10px; }
+}
+@media (max-width: 359px) {
+  .masthead .hdr { gap: 4px; }
+  .masthead.has-bar .hdr, .yl-detail-page .masthead .hdr { padding-left: 10px; }
+  .masthead .hdr-logo, .masthead.has-bar .hdr-logo,
+  .yl-detail-page .masthead .hdr-logo { width: 76px; }
+  .masthead .hdr-end { gap: 4px; }
+  .masthead .hdr .hdr-cta { padding-inline: 8px; font-size: 11px !important; }
+}
+@media (max-width: 359px) {
+  .yl-detail-page .masthead.has-bar .hdr { padding-left: 10px; gap: 4px; }
+  .yl-detail-page .masthead.has-bar .hdr-logo { width: 76px; }
+  .yl-detail-page .masthead.has-bar .hdr-end { gap: 4px; }
+  .yl-detail-page .masthead.has-bar .hdr .hdr-cta { padding-inline: 8px; font-size: 11px !important; }
+}
+@media (max-width: 767px) {
+  .yl-detail-page .dd-nav > .dd-wrap { gap: 4px; }
+  .yl-detail-page .dd-nav a { padding-inline: 8px; font-size: 13px; white-space: nowrap; }
+}
+@media (max-width: 359px) {
+  .yl-detail-page .dd-nav > .dd-wrap { gap: 2px; }
+  .yl-detail-page .dd-nav a { padding-inline: 6px; font-size: 12px; }
+}

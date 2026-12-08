@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="440" height="676" viewBox="0 0 440 676" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Mask group">
+<mask id="mask0_0_800" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="440" height="676">
+<path id="Union" d="M439 110.394C439.552 110.394 440 110.841 440 111.393V636.028C440 658.104 422.091 676 400 676H40C17.9086 676 0 658.104 0 636.028V111.393C0.000215248 110.841 0.447848 110.394 1 110.394H301C316.464 110.394 329 97.8665 329 82.4133V27.9805C329 12.5273 341.536 0 357 0H412C427.464 0 440 12.5273 440 27.9805V109.395C440 109.946 439.552 110.394 439 110.394Z" fill="#EDEEEA"/>
+</mask>
+<g mask="url(#mask0_0_800)">
+<g id="Rectangle 34627481">
+</g>
+</g>
+</g>
+</svg>

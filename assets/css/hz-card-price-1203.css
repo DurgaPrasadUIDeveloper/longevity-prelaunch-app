@@ -1,0 +1,6 @@
+/* 3 Dec (Shali: "show prices here also"): founding price on the three home Horizon cards, same prices as the booking page
+   (Men/Women ₹22,500, was ₹25,000; Children ₹18,000, was ₹20,000). Sits under the tags. */
+html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .qx-card .qx-price { display: flex; align-items: baseline; gap: 10px; margin: 10px 0 0; font-family: "Jost", var(--font-body, sans-serif); font-variant-numeric: lining-nums tabular-nums; line-height: 1.2; }
+html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .qx-card .qx-now { font-size: 22px; font-weight: 400; color: #0E0E0F; }
+html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .qx-card .qx-was { font-size: 15px; color: #6e6a64; text-decoration-thickness: 1px; }
+@media (max-width: 767px) { html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .qx-card .qx-now { font-size: 20px; } }

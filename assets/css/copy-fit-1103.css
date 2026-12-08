@@ -1,0 +1,17 @@
+/* 3 Nov (Shali): room for Joey's v2 copy, which runs longer than the old labels. Phones: the opening strip wraps to two
+   centred lines instead of cutting off; the three Horizon figures and the Men / Women titles wrap inside their columns.
+   Desktop: the Men / Women titles sit a touch smaller so both stay on one line within the card padding. Loaded last. */
+
+@media (max-width: 759px) {
+  :root { --ann-h: 48px; }
+  .ann p { white-space: normal; text-overflow: clip; line-height: 1.35; text-align: center; text-wrap: balance; }
+}
+
+@media (max-width: 759px) {
+  #quiet-story.da .qx-fact dt { white-space: normal !important; line-height: 1.1; text-wrap: balance; }
+  #quiet-story.da .qx-path:not(.qx-junior) .qx-copy h3 { white-space: normal; text-wrap: balance; }
+}
+
+@media (min-width: 1001px) {
+  #quiet-story.da .qx-path:not(.qx-junior) .qx-copy h3 { font-size: clamp(24px, 2vw, 29px); }
+}

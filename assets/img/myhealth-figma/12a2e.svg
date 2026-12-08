@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Icon">
+<path id="Vector" opacity="0.24" d="M14.3279 8.53553C13.1804 9.47321 11.6241 10 10.0014 10C8.37869 10 6.82243 9.47321 5.67499 8.53553C2.86224 6.23697 4.36341 3.4294 5.19403 0.714286H14.8087C15.6394 3.4294 17.1406 6.23697 14.3279 8.53553Z" fill="#4F6148"/>
+<g id="Vector_2" opacity="0.24">
+<use xlink:href="#stroke0_0_416" fill="#1C1F1A"/>
+<mask id="stroke1_0_416" fill="white">
+<use xlink:href="#stroke0_0_416"/>
+</mask>
+<path d="M14.3279 11.4645C13.1804 10.5268 11.6241 10 10.0014 10C8.37869 10 6.82243 10.5268 5.67499 11.4645C2.86224 13.763 4.36341 16.5706 5.19403 19.2857H14.8087C15.6394 16.5706 17.1406 13.763 14.3279 11.4645Z" stroke-width="2.85714" stroke="#4F6148" mask="url(#stroke1_0_416)"/>
+</g>
+<path id="Vector_3" d="M14.3279 11.4645C13.1804 10.5268 11.6241 10 10.0014 10C8.37869 10 6.82243 10.5268 5.67499 11.4645C2.86224 13.763 4.36341 16.5706 5.19403 19.2857H14.8087C15.6394 16.5706 17.1406 13.763 14.3279 11.4645Z" fill="#4F6148" stroke-width="1.42857" stroke-linecap="round" stroke-linejoin="round" stroke="#1C1F1A"/>
+<path id="Vector_4" d="M14.3279 8.53553C13.1804 9.47321 11.6241 10 10.0014 10C8.37869 10 6.82243 9.47321 5.67499 8.53553C2.86224 6.23697 4.36341 3.4294 5.19403 0.714286H14.8087C15.6394 3.4294 17.1406 6.23697 14.3279 8.53553Z" stroke-width="1.42857" stroke-linecap="round" stroke-linejoin="round" stroke="#4F6148"/>
+<path id="Vector_5" d="M2.14111 0.714286H17.8586" stroke-width="1.42857" stroke-linecap="round" stroke-linejoin="round" stroke="#1C1F1A"/>
+<path id="Vector_6" d="M2.14111 19.2857H17.8586" stroke-width="1.42857" stroke-linecap="round" stroke-linejoin="round" stroke="#1C1F1A"/>
+</g>
+<defs>
+<path id="stroke0_0_416" d="M14.3279 11.4645C13.1804 10.5268 11.6241 10 10.0014 10C8.37869 10 6.82243 10.5268 5.67499 11.4645C2.86224 13.763 4.36341 16.5706 5.19403 19.2857H14.8087C15.6394 16.5706 17.1406 13.763 14.3279 11.4645Z"/>
+</defs>
+</svg>

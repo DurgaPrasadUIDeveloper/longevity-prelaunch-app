@@ -1,0 +1,28 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon" clip-path="url(#clip0_0_420)">
+<path id="Vector" opacity="0.24" d="M23.1432 18.923C23.1432 11.6558 19.8485 4.5984 10.9244 4.5984H9.92746L10.9247 8.84829C17.0444 8.84829 18.8613 13.8119 18.8613 18.923V20.6124H23.1432V18.923Z" fill="#0B7A3E"/>
+<g id="Vector_2" opacity="0.24">
+<path d="M8.96875 0.857143H5.59486V4.59838H8.96875V0.857143Z" fill="#1C1F1A"/>
+<path d="M8.96875 0.857143H5.59486V4.59838H8.96875V0.857143Z" fill="#0B7A3E"/>
+</g>
+<path id="Vector_3" opacity="0.24" d="M10.2886 4.58649H4.275C3.80508 4.58649 3.4218 4.96474 3.42631 5.43465C3.44448 7.33154 3.59383 9.31658 3.9611 10.9872C4.12053 11.7124 4.78601 12.1892 5.5285 12.1892H9.03487C9.77736 12.1892 10.4428 11.7124 10.6023 10.9872C10.9696 9.31659 11.1191 7.33154 11.1373 5.43465C11.1418 4.96474 10.7585 4.58649 10.2886 4.58649Z" fill="#0B7A3E"/>
+<g id="Vector_4" opacity="0.24">
+<path d="M23.1303 23.1429H2.54412C1.61243 23.1429 0.857143 22.3875 0.857143 21.4558C0.857143 20.5241 1.61243 19.769 2.54412 19.769H23.1303V23.1429Z" fill="#1C1F1A"/>
+<mask id="stroke0_0_420" fill="white">
+<path d="M23.1303 23.1429H2.54412C1.61243 23.1429 0.857143 22.3875 0.857143 21.4558C0.857143 20.5241 1.61243 19.769 2.54412 19.769H23.1303V23.1429Z"/>
+</mask>
+<path d="M23.1303 23.1429H2.54412C1.61243 23.1429 0.857143 22.3875 0.857143 21.4558C0.857143 20.5241 1.61243 19.769 2.54412 19.769H23.1303V23.1429Z" stroke-width="3.42857" stroke="#0B7A3E" mask="url(#stroke0_0_420)"/>
+</g>
+<path id="Vector_5" d="M10.2886 4.58649H4.275C3.80508 4.58649 3.4218 4.96474 3.42631 5.43465C3.44448 7.33154 3.59383 9.31658 3.9611 10.9872C4.12053 11.7124 4.78601 12.1892 5.5285 12.1892H9.03487C9.77736 12.1892 10.4428 11.7124 10.6023 10.9872C10.9696 9.31659 11.1191 7.33154 11.1373 5.43465C11.1418 4.96474 10.7585 4.58649 10.2886 4.58649Z" stroke-width="1.71429" stroke-linecap="round" stroke-linejoin="round" stroke="#1C1F1A"/>
+<path id="Vector_6" d="M5.59486 4.59838V0.857143H8.96875V4.59838" stroke-width="1.71429" stroke-linecap="round" stroke-linejoin="round" stroke="#1C1F1A"/>
+<path id="Vector_7" d="M23.1303 23.1429H2.54412C1.61243 23.1429 0.857143 22.3875 0.857143 21.4558C0.857143 20.5241 1.61243 19.769 2.54412 19.769H23.1303V23.1429Z" stroke-width="1.71429" stroke-linecap="round" stroke-linejoin="round" stroke="#1C1F1A"/>
+<path id="Vector_8" d="M3.42689 16.3951H11.9935" stroke-width="1.71429" stroke-linecap="round" stroke-linejoin="round" stroke="#1C1F1A"/>
+<path id="Vector_9" d="M10.9244 8.84829C17.0441 8.84829 18.8611 13.8119 18.8611 18.923V19.7678" stroke-width="1.71429" stroke-linecap="round" stroke-linejoin="round" stroke="#1C1F1A"/>
+<path id="Vector_10" d="M9.92746 4.5984H10.9244C19.8485 4.5984 23.1432 11.6558 23.1432 18.923V19.7678" stroke-width="1.71429" stroke-linecap="round" stroke-linejoin="round" stroke="#1C1F1A"/>
+</g>
+<defs>
+<clipPath id="clip0_0_420">
+<rect width="24" height="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,25 @@
+/* 17 Nov (Shali): sound option. A button beside the menu button plays "Year of the Deer" (Balissi, Epidemic Sound) on a
+   loop. Off on every visit (browsers never allow sound before a tap); fades in and out. Same size, shape and light/dark
+   switching as the menu button (menu-button.css). Bars move while the music plays. */
+.hdr .hdr-sound {
+  display: inline-grid; place-items: center; width: 48px; height: 48px; padding: 0; flex: none; cursor: pointer;
+  border-radius: 16px; corner-shape: var(--site-corner-shape, round);
+  border: 1px solid rgba(231, 192, 137, .35); background: rgba(14, 14, 15, .8); color: var(--star, #e9e4da);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.masthead.is-light .hdr .hdr-sound { border-color: rgba(14, 14, 15, .22); background: transparent; color: var(--void, #0e0e0f); }
+@media (hover: hover) { .hdr .hdr-sound:hover { background: rgba(233, 228, 218, .06); } .masthead:not(.is-light) .hdr .hdr-sound:hover { background: rgba(14, 14, 15, .9); } }
+.hdr .hdr-sound:focus-visible { outline: 2px solid var(--gold, #e7c089); outline-offset: 2px; }
+
+.hdr-sound .snd-bars { display: flex; align-items: center; gap: 3px; height: 18px; }
+.hdr-sound .snd-bars i { display: block; width: 2px; height: 18px; border-radius: 1px; background: currentColor; transform-origin: 50% 50%; transform: scaleY(.18); opacity: .7; transition: transform .35s ease, opacity .35s ease; }
+.hdr-sound.is-on .snd-bars i { opacity: 1; animation: snd-bar 1.1s ease-in-out infinite alternate; }
+.hdr-sound.is-on .snd-bars i:nth-child(1) { animation-duration: .9s; }
+.hdr-sound.is-on .snd-bars i:nth-child(2) { animation-duration: 1.25s; animation-delay: -.4s; }
+.hdr-sound.is-on .snd-bars i:nth-child(3) { animation-duration: 1s; animation-delay: -.7s; }
+.hdr-sound.is-on .snd-bars i:nth-child(4) { animation-duration: 1.4s; animation-delay: -.2s; }
+@keyframes snd-bar { 0% { transform: scaleY(.25); } 50% { transform: scaleY(.9); } 100% { transform: scaleY(.45); } }
+@media (prefers-reduced-motion: reduce) { .hdr-sound.is-on .snd-bars i { animation: none; transform: scaleY(.6); } }
+
+@media (max-width: 767px) { .hdr .hdr-sound { width: 46px; height: 46px; } }
