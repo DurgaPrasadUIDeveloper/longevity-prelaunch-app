@@ -21,8 +21,8 @@
   function sync() {
     const value = document.body.dataset.horizonPathway || 'male';
     const data = {
-      male: ['Horizon for Men', 'About 2.5 hours', 'male-supplied-transparent.webp', '₹22,500', '₹25,000'],
-      female: ['Horizon for Women', 'About 2.5 hours', 'female-supplied-transparent.webp', '₹22,500', '₹25,000'],
+      male: ['Horizon for Men', 'About 150 minutes', 'male-supplied-transparent.webp', '₹22,500', '₹25,000'],
+      female: ['Horizon for Women', 'About 150 minutes', 'female-supplied-transparent.webp', '₹22,500', '₹25,000'],
       junior: ['Horizon for Children', 'Ages 7 to 17', 'junior-frosted.webp', '₹18,000', '₹20,000']
     }[value];
     // 3 Dec QC: show the founding offer the same way as the home cards and booking page (offer + regular price struck).

@@ -11,8 +11,8 @@
   const adultFacts = heroFacts.innerHTML;
   const adultIntro = document.querySelector('[data-pathway-intro]').textContent;
   const pathwayCopy = {
-    male: {title: 'Horizon for Men.', lead: 'All nine areas, with a focus on prostate health. About 2.5 hours.'},
-    female: {title: 'Horizon for Women.', lead: 'All nine areas, plus menstrual, menopausal and bone health, and mammography where appropriate. About 2.5 hours.'},
+    male: {title: 'Horizon for Men.', lead: 'All nine areas, with a focus on prostate health. About 150 minutes.'},
+    female: {title: 'Horizon for Women.', lead: 'All nine areas, plus menstrual, menopausal and bone health, and mammography where appropriate. About 150 minutes.'},
     junior: {title: 'Horizon for Children.', lead: 'Horizon for Children brings CogniLearn blood and genetic assessment together with growth, posture, movement, vision, hearing and dental checks. Testing is guided by clinical review, with results explained by your care team.'}
   };
   function choosePathway(value, updateURL = false, destination = 'stations') {
@@ -31,7 +31,7 @@
     document.querySelectorAll('[data-switch-pathway]').forEach(link => {
       link.hidden = link.dataset.switchPathway === selectedPathway;
     });
-    heroFacts.innerHTML = junior ? '<div><dt>Ages 7 to 17</dt><dd>Children and teenagers</dd></div><div><dt>About 2.5 hours</dt><dd>Assessment duration</dd></div><div><dt>Development review</dt><dd>By a developmental paediatrician</dd></div>' : adultFacts;
+    heroFacts.innerHTML = junior ? '<div><dt>Ages 7 to 17</dt><dd>Children and teenagers</dd></div><div><dt>About 150 minutes</dt><dd>Assessment duration</dd></div><div><dt>Development review</dt><dd>By a developmental paediatrician</dd></div>' : adultFacts;
     document.querySelector('.dd-next [data-register]').dataset.interest = {male: 'Male Horizon', female: 'Female Horizon', junior: 'Junior Horizon Care'}[selectedPathway];
     const headerRegister = document.getElementById('open-register-hdr'); // 3 Nov: the shared homepage header's Register button
     if (headerRegister) headerRegister.dataset.interest = {male: 'Male Horizon', female: 'Female Horizon', junior: 'Junior Horizon Care'}[selectedPathway];
