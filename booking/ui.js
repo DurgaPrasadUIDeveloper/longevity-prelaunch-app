@@ -158,7 +158,7 @@
     },
     footer() {
       document.body.append(h(`<footer class="ft"><div class="ft-main">
-        <div class="ft-brand"><img class="ft-wm" src="/yesterday/assets/brand/YODA-Longevity-Wordmark-void.svg" alt="Yoda Longevity" width="220" height="16"><p class="ft-tagline">A place where time slows down.</p><p class="ft-group">Part of Yoda Diagnostics.</p></div>
+        <div class="ft-brand"><img class="ft-wm" src="/yesterday/assets/brand/YODA-Longevity-Wordmark-void.svg" alt="Yoda Longevity" width="220" height="16"><p class="ft-tagline">A place where time and ageing slow down.</p><p class="ft-group">Part of Yoda Diagnostics.</p></div>
         <div class="ft-cols">
           <nav class="ft-col ft-nav" aria-label="Explore"><h2 class="ft-ch">Explore</h2><a href="/booking/#horizon">Assessment</a><a href="/#myhealth">My Health</a><a href="/booking/#sessions">Longevity</a><a href="/#about">About</a><a href="/#visit">How your visit works</a><a href="/#faq">Questions</a></nav>
           <div class="ft-col ft-contact"><h2 class="ft-ch">Visit Yoda</h2><address>Inorbit Mall Road,<br>Madhapur, Hyderabad 500081</address><a href="mailto:info@yodalongevity.com">info@yodalongevity.com</a><a href="tel:+919135353535">+91 9135 353 535</a></div>
