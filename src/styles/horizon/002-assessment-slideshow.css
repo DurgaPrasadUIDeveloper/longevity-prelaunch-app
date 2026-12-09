@@ -1,0 +1,234 @@
+/* Ported from /assets/css/assessment-slideshow.css (original <link> #2). */
+#stations .dd-section-head {
+  max-width: 820px;
+  margin-bottom: 30px;
+}
+.dd-station-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  border-block: 1px solid #e9e4da24;
+  padding-block: 16px;
+}
+.dd-station-toolbar .dd-station-nav {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 0 8px;
+  margin-bottom: -6px;
+  scrollbar-width: thin;
+}
+.dd-station-toolbar
+  .dd-station-nav
+  a:not(:where(.ht-tabs > *, .dd-next-actions > .dd-button, .dd-register-picker > *, .mnav-cta)) {
+  min-height: 42px;
+  padding: 9px 13px;
+}
+.dd-station-stage {
+  min-width: 0;
+  overflow: hidden;
+}
+.dd-station-stage .dd-station,
+.dd-station-stage .dd-station.is-portrait {
+  display: block;
+  margin: 0;
+  padding: 34px 0 0;
+  min-height: 0;
+  border: 0;
+  background: none;
+}
+.dd-station-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(30px, 4vw, 64px);
+  min-height: 465px;
+}
+.dd-station-stage .dd-station-image {
+  width: 100%;
+  max-width: none;
+  justify-self: stretch;
+}
+.dd-station-stage .dd-station-image img {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  max-height: 440px;
+  object-fit: contain;
+  border-radius: 14px;
+}
+.dd-station-stage .is-portrait .dd-station-image {
+  max-width: none;
+  width: 100%;
+}
+.dd-station-stage .is-portrait .dd-station-image img {
+  width: auto;
+  height: 440px;
+  margin-inline: auto;
+}
+.dd-station-stage .dd-station-image figcaption {
+  font-size: 10px;
+  margin-top: 12px;
+  letter-spacing: 0.035em;
+  text-align: left;
+}
+.dd-station-stage .is-portrait .dd-station-image figcaption {
+  text-align: center;
+}
+.dd-station-stage .dd-station-copy {
+  max-width: 570px;
+  min-width: 0;
+}
+.dd-station-stage .dd-station-copy h3 {
+  font-size: clamp(32px, 3.1vw, 46px);
+  line-height: 1.12;
+  max-width: none;
+  margin-top: 14px;
+}
+.dd-station-overview {
+  color: #e9e4daba;
+  font-size: 15px;
+  line-height: 1.75;
+  margin-top: 20px;
+  max-width: 37em;
+}
+.dd-metric-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 22px 0;
+  padding: 0;
+}
+.dd-metric-tags li {
+  font-size: 11px;
+  line-height: 1.4;
+  padding: 8px 11px;
+  border: 1px solid #e7c08928;
+  border-radius: 6px;
+  color: #e7cfae;
+  background: #e7c08905;
+}
+.dd-station-findings {
+  border-left: 1px solid #e7c08970;
+  padding-left: 18px;
+  margin-top: 24px;
+}
+.dd-station-findings h4 {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.dd-station-findings p {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #e9e4daaa;
+  margin-top: 8px;
+  max-width: 38em;
+}
+.dd-station-note {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #e9e4da89;
+  padding-bottom: 24px;
+  max-width: 90em;
+}
+.dd-assessment-guidance {
+  font-size: 11px;
+  line-height: 1.75;
+  color: #e9e4da80;
+  margin-top: 22px;
+  max-width: 92em;
+}
+.dd-station.is-entering .dd-station-main {
+  animation: assessment-enter 0.45s ease both;
+}
+@keyframes assessment-enter {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@media (max-width: 1150px) {
+  .dd-station-toolbar {
+    gap: 16px;
+  }
+  .dd-station-main {
+    gap: 32px;
+  }
+  .dd-metric-tags {
+    gap: 6px;
+  }
+  .dd-metric-tags li {
+    font-size: 10px;
+    padding: 7px 9px;
+  }
+}
+@media (max-width: 759px) {
+  #stations .dd-section-head {
+    margin-bottom: 24px;
+  }
+  .dd-station-toolbar {
+    display: block;
+    padding-block: 12px;
+  }
+  .dd-station-toolbar .dd-station-nav {
+    padding-bottom: 12px;
+    margin: 0;
+    gap: 6px;
+  }
+  .dd-station-stage .dd-station,
+  .dd-station-stage .dd-station.is-portrait {
+    padding-top: 24px;
+  }
+  .dd-station-main {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    min-height: 0;
+  }
+  .dd-station-stage .dd-station-image img {
+    max-height: 400px;
+    border-radius: 10px;
+  }
+  .dd-station-stage .is-portrait .dd-station-image img {
+    height: auto;
+    max-height: 400px;
+    width: auto;
+    max-width: 100%;
+  }
+  .dd-station-stage .dd-station-copy h3 {
+    font-size: 32px;
+    margin-top: 12px;
+  }
+  .dd-station-overview {
+    font-size: 14px;
+    margin-top: 16px;
+  }
+  .dd-metric-tags {
+    margin-block: 18px;
+    gap: 7px;
+  }
+  .dd-metric-tags li {
+    font-size: 10px;
+    padding: 7px 9px;
+  }
+  .dd-station-findings {
+    margin-top: 20px;
+    padding-left: 15px;
+  }
+  .dd-station-findings p {
+    font-size: 13px;
+  }
+  .dd-assessment-guidance {
+    font-size: 10px;
+    margin-top: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dd-station.is-entering .dd-station-main {
+    animation: none;
+  }
+}

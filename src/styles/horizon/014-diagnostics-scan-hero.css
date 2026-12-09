@@ -1,0 +1,428 @@
+/* Ported from /assets/css/diagnostics-scan-hero.css (original <link> #14). */
+.yl-detail-page .dd-hero-scroll .dd-hero {
+  display: grid;
+  grid-template-columns: 38% 62%;
+  align-items: end;
+  padding: 136px 0 80px;
+  background: linear-gradient(155deg, #e7c089 -30%, #f4f2ed 75%);
+  color: var(--void);
+}
+.yl-detail-page .dd-hero-scene {
+  inset: 0 0 0 38%;
+  overflow: hidden;
+  border-radius: var(--site-card-radius) 0 0 var(--site-card-radius);
+  corner-shape: var(--site-corner-shape);
+}
+.yl-detail-page .dd-hero-scene img {
+  object-position: 60% center;
+}
+.yl-detail-page .dd-hero-scene::after {
+  background: rgba(14, 14, 15, 0.08);
+}
+.yl-detail-page .dd-hero-grid {
+  grid-column: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  margin: 0;
+  padding: 0 36px 0 var(--site-gutter);
+  text-align: left;
+}
+.yl-detail-page .dd-hero h1 {
+  max-width: 10ch;
+  font-size: clamp(60px, 5.8vw, 100px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  background: none;
+  color: var(--void);
+  -webkit-text-fill-color: currentColor;
+  padding: 0;
+  margin: 0;
+  text-wrap: balance;
+}
+.yl-detail-page .dd-hero .dd-scan-price {
+  color: var(--void);
+  font: 400 clamp(22px, 1.8vw, 30px)/1.3 var(--f-display);
+}
+.yl-detail-page .dd-hero .dd-hero-grid .dd-lead {
+  color: var(--void);
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.yl-detail-page .dd-hero .dd-facts {
+  display: flex;
+  align-self: stretch;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+}
+.yl-detail-page .dd-hero .dd-facts > div {
+  padding: 0;
+  border: 0;
+  display: block;
+}
+.yl-detail-page .dd-hero .dd-facts dt {
+  font-size: 16px;
+  color: var(--void);
+}
+.yl-detail-page .dd-hero .dd-facts dd {
+  font-size: 12px;
+  color: var(--dd-muted);
+  margin-top: 4px;
+}
+.dd-register-picker {
+  position: relative;
+  width: fit-content;
+}
+.dd-register-picker :is(summary, a:where(.dd-register-picker > *)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  list-style: none;
+  min-height: 56px;
+  padding: 16px 20px;
+  background: var(--gold);
+  color: var(--void);
+  border-radius: 18px;
+  font: 400 15px/1.3 var(--f-text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.dd-register-picker :is(summary, a:where(.dd-register-picker > *))::-webkit-details-marker {
+  display: none;
+}
+.dd-register-picker :is(summary, a:where(.dd-register-picker > *)) svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  transition: transform 0.2s;
+}
+.dd-register-picker[open] :is(summary, a:where(.dd-register-picker > *)) svg {
+  transform: rotate(180deg);
+}
+.dd-register-picker :is(summary, a:where(.dd-register-picker > *)):focus-visible {
+  outline: 2px solid var(--void);
+  outline-offset: 4px;
+}
+.yl-detail-page .masthead .hdr,
+.yl-detail-page .masthead.has-bar .hdr {
+  display: flex;
+  margin: 16px var(--site-gutter) 20px;
+  padding: 0;
+  height: 76px;
+  min-height: 76px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.yl-detail-page .masthead .hdr-logo,
+.yl-detail-page .masthead.has-bar .hdr-logo {
+  width: 180px;
+}
+.yl-detail-page .masthead .hdr-logo .wm,
+.yl-detail-page .masthead:not(.is-light) .hdr-logo .wm {
+  color: var(--void);
+}
+.dd-scan-nav {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-inline: auto;
+}
+.yl-detail-page
+  .dd-scan-nav
+  a:not(:where(.ht-tabs > *, .dd-next-actions > .dd-button, .dd-register-picker > *, .mnav-cta)) {
+  color: var(--void);
+  font-size: 14px;
+  padding: 14px 0;
+}
+.dd-booking {
+  margin-left: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px;
+  border-radius: 24px;
+  background: rgba(244, 242, 237, 0.96);
+  box-shadow: 0 1px 0 rgba(14, 14, 15, 0.06);
+}
+.dd-booking-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--void);
+}
+.dd-booking-product img {
+  width: 48px;
+  height: 60px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 16px;
+  background: var(--dd-tint);
+}
+.dd-booking-product div {
+  display: grid;
+  gap: 4px;
+}
+.dd-booking-product span {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.dd-booking-product small {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.yl-detail-page .masthead .hdr-end {
+  display: none;
+}
+.dd-scan-nav,
+.dd-booking {
+  transition:
+    opacity 0.3s,
+    translate 0.4s;
+}
+html.hdr-hidden .yl-detail-page :is(.dd-scan-nav, .dd-booking) {
+  opacity: 0;
+  translate: calc(100% + 8vw) 0;
+  pointer-events: none;
+}
+html.menu-open .yl-detail-page .dd-booking {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (max-width: 1199px) {
+  .dd-scan-nav {
+    gap: 14px;
+  }
+  .yl-detail-page .masthead .hdr-logo,
+  .yl-detail-page .masthead.has-bar .hdr-logo {
+    width: 150px;
+  }
+  .dd-booking-product img {
+    display: none;
+  }
+  .dd-booking {
+    gap: 12px;
+  }
+  .dd-register-picker :is(summary, a:where(.dd-register-picker > *)) {
+    padding-inline: 14px;
+    font-size: 14px;
+  }
+  .yl-detail-page .dd-hero-grid {
+    padding-right: 24px;
+    gap: 20px;
+  }
+  .yl-detail-page .dd-hero h1 {
+    font-size: clamp(44px, 5.8vw, 64px);
+    max-width: 100%;
+  }
+}
+@media (max-width: 999px) {
+  .dd-scan-nav {
+    display: none;
+  }
+  .yl-detail-page .masthead .hdr-end {
+    display: flex;
+  }
+  .dd-booking {
+    margin-left: auto;
+  }
+  .yl-detail-page .masthead:not(.is-light) .hdr .mobile-nav-toggle {
+    background: var(--dd-paper);
+    color: var(--void);
+    border-color: var(--dd-border);
+  }
+  .yl-detail-page .dd-hero-scroll .dd-hero {
+    grid-template-columns: 46% 54%;
+  }
+  .yl-detail-page .dd-hero-scene {
+    left: 46%;
+  }
+}
+@media (max-width: 759px) {
+  .yl-detail-page {
+    padding-bottom: 96px;
+  }
+  .yl-detail-page .dd-hero-scroll {
+    height: auto !important;
+  }
+  .yl-detail-page .dd-hero-scroll .dd-hero {
+    position: relative;
+    top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+    min-height: 100svh;
+    padding: 120px var(--site-gutter) 32px;
+    transform: none;
+    border-radius: 0;
+  }
+  .yl-detail-page .dd-hero-grid {
+    order: 0;
+    padding: 0;
+    gap: 20px;
+  }
+  .yl-detail-page .dd-hero h1 {
+    font-size: clamp(44px, 12vw, 58px);
+    max-width: 12ch;
+  }
+  .yl-detail-page .dd-hero .dd-hero-grid .dd-lead {
+    font-size: 16px;
+  }
+  .yl-detail-page .dd-hero-scene {
+    position: relative;
+    order: 1;
+    inset: auto;
+    width: 100%;
+    height: 440px;
+    flex: none;
+    border-radius: var(--site-card-radius);
+    z-index: 0;
+  }
+  .yl-detail-page .dd-hero-grid > .dd-register-picker {
+    display: none;
+  }
+  .yl-detail-page .dd-hero .dd-facts {
+    gap: 14px 20px;
+  }
+  .yl-detail-page .dd-hero .dd-facts dt {
+    font-size: 15px;
+  }
+  .yl-detail-page .masthead .hdr,
+  .yl-detail-page .masthead.has-bar .hdr {
+    margin: 16px var(--site-gutter) 20px;
+    height: 48px;
+    min-height: 48px;
+  }
+  .yl-detail-page .masthead .hdr-logo,
+  .yl-detail-page .masthead.has-bar .hdr-logo {
+    width: 150px;
+  }
+  .yl-detail-page .dd-booking {
+    position: fixed;
+    inset: auto 0 0;
+    margin: 0;
+    gap: 10px;
+    justify-content: space-between;
+    padding: 12px 20px max(12px, env(safe-area-inset-bottom));
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 -6px 32px rgba(14, 14, 15, 0.09);
+    translate: none;
+  }
+  html.hdr-hidden .yl-detail-page .dd-booking {
+    opacity: 1;
+    translate: none;
+    pointer-events: auto;
+  }
+  .dd-booking-product span {
+    font-size: 12px;
+    white-space: normal;
+  }
+  .dd-booking-product small {
+    font-size: 12px;
+    white-space: normal;
+  }
+  .dd-booking-product {
+    min-width: 0;
+  }
+  .dd-booking .dd-register-picker :is(summary, a:where(.dd-register-picker > *)) {
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 359px) {
+  .yl-detail-page .dd-booking {
+    padding-inline: 14px;
+    gap: 8px;
+  }
+  .dd-booking .dd-register-picker :is(summary, a:where(.dd-register-picker > *)) {
+    font-size: 11px;
+    padding-inline: 10px;
+    gap: 4px;
+  }
+  .dd-booking-product small {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dd-scan-nav,
+  .dd-booking,
+  .dd-register-picker :is(summary, a:where(.dd-register-picker > *)) svg {
+    transition: none;
+  }
+}
+.yl-detail-page .dd-booking,
+.yl-detail-page .dd-scan-nav {
+  pointer-events: auto;
+}
+html.hdr-hidden .yl-detail-page :is(.dd-scan-nav, .dd-booking) {
+  pointer-events: none;
+}
+@media (max-width: 759px) {
+  html.hdr-hidden .yl-detail-page .dd-booking {
+    pointer-events: auto;
+  }
+}
+@media (min-width: 760px) {
+  .yl-detail-page .dd-hero-scroll .dd-hero {
+    --hero-split: 38%;
+    position: sticky;
+    top: 0;
+    transform: none;
+    border-radius: 0;
+    overflow: hidden;
+  }
+  .yl-detail-page .dd-hero-grid {
+    position: relative;
+    z-index: 1;
+    transform: translateY(var(--hero-copy-y, 0px));
+    will-change: transform;
+  }
+  .yl-detail-page .dd-hero-scene {
+    inset: 0;
+    z-index: 2;
+    border-radius: 0;
+    clip-path: inset(
+      0 0 0 calc(var(--hero-split) * (1 - var(--hero-progress, 0))) round
+        calc(var(--site-card-radius) * (1 - var(--hero-progress, 0))) 0 0
+        calc(var(--site-card-radius) * (1 - var(--hero-progress, 0)))
+    );
+    pointer-events: none;
+    will-change: clip-path;
+  }
+  .yl-detail-page .dd-hero-scene img {
+    object-position: center;
+    transform: translateX(calc(var(--hero-split) * 0.5 * (1 - var(--hero-progress, 0))));
+    will-change: transform;
+  }
+}
+@media (min-width: 760px) and (max-width: 999px) {
+  .yl-detail-page .dd-hero-scroll .dd-hero {
+    --hero-split: 46%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yl-detail-page .dd-hero-scroll .dd-hero {
+    position: relative;
+  }
+  .yl-detail-page .dd-hero-grid,
+  .yl-detail-page .dd-hero-scene,
+  .yl-detail-page .dd-hero-scene img {
+    will-change: auto;
+  }
+}

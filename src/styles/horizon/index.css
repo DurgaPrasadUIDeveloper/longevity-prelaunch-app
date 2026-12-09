@@ -1,0 +1,50 @@
+/* Horizon page stylesheets (/horizon-for-men, -women, -kids), in the original <link>/<style> order (decision D1).
+   Do not reorder: the cascade is the design. Files shared with the home page are imported from ../home (one copy).
+   Dropped as proven dead (no matching element on any pathway, width or state): shared-addon-cards.css, addon-photos-1104.css.
+   In the ported files, rules for markup the Next.js page does not render are dropped (the hidden "Your assessment"
+   section, the register dialog, the old optional-tests gallery and station controls), and the type selectors a,
+   button, summary and details are rewritten (same specificity) because the Book controls and pathway tabs are
+   links now. Files named *-port-* are the same rewrite for a shared file, placed right after it. */
+@import './000-port-link-defaults.css';
+@import './001-diagnostics-detail.css';
+@import './002-assessment-slideshow.css';
+@import './003-assessment-summary.css';
+@import './004-site-navigation.css';
+@import '../home/049-site-polish.css';
+@import './005-port-site-polish.css';
+@import './006-junior-horizon.css';
+@import './007-site-header-shared.css';
+@import '../home/024-header-bar-1103.css';
+@import './009-diagnostics-light.css';
+@import './010-diagnostics-editorial.css';
+@import '../home/061-site-spacing.css';
+@import '../home/062-site-shapes.css';
+@import './013-diagnostics-home-hero.css';
+@import './014-diagnostics-scan-hero.css';
+@import '../home/065-site-consistency.css';
+@import '../home/073-site-audit-1104.css';
+@import './018-port-site-audit-1104.css';
+@import './019-diagnostics-pathways-1105.css';
+@import './020-children-1109.css';
+@import '../home/089-cards-square-1117.css';
+@import './021-port-cards-square-1117.css';
+@import '../home/095-mobile-qc-1117.css';
+@import './023-theme-diagnostics-1117.css';
+@import '../home/098-polish-1117.css';
+@import './024-port-polish-1117.css';
+@import './025-diagnostics-clean-1117.css';
+@import '../home/104-mobile-touch-1117.css';
+@import './027-dd-hero-1118.css';
+@import './028-dd-pathway-1118.css';
+@import './029-dd-stations-nofade-1118.css';
+@import './030-dd-inside-1119.css';
+@import './031-dd-rooms-169-1119.css';
+@import './032-icon-font-fix-1119.css';
+@import './033-dd-next-1119.css';
+@import '../home/119-mobile-1119.css';
+@import './035-dd-menu-match-1119.css';
+@import '../home/120-menu-footer-1119.css';
+@import '../home/040-inline-page-loader.css';
+@import '../home/121-fonts-locked-1119.css';
+@import '../home/108-type-min-1203.css';
+@import './039-port-type-min-1203.css';

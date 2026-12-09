@@ -1,9 +1,0 @@
-/* Full-bleed Cinema Studio photographs; dark lower scrim keeps every detail readable. */
-html body :is(#beyond,#diagnostic-addons) .yl-addon-card .dd-addon-image { background:#28241f; }
-html body :is(#beyond,#diagnostic-addons) .yl-addon-card .dd-addon-image img {
- position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:50% 30%; transform:none; transition:none;
-}
-html body :is(#beyond,#diagnostic-addons) .yl-addon-card .dd-addon-image::after {
- content:''; position:absolute; inset:0; display:block;
- background:linear-gradient(180deg,rgba(14,14,15,.08) 12%,rgba(14,14,15,.12) 33%,rgba(14,14,15,.66) 62%,rgba(14,14,15,.94) 100%);
-}

@@ -1,0 +1,22 @@
+/* Next.js port (not from the static site). The Book controls and the pathway tabs are links now (they were
+   <summary> and <button>). The rules of 108-type-min-1203.css that styled those elements, rewritten for the links, at the same
+   place in the cascade. */
+html[lang]
+  body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+  :is(.dd-register-picker > a:where(.dd-register-picker > *), .dd-button:where(:not(*))) {
+  font-size: 13px !important;
+}

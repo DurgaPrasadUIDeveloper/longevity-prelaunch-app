@@ -1,0 +1,86 @@
+/* "Page not found" page: the static site's 404.html styles (its @font-face rules live in src/fonts/missing.ts). */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+}
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f4f2ed;
+  color: #0e0e0f;
+  font:
+    400 17px/1.55 'Jost',
+    system-ui,
+    sans-serif;
+}
+header {
+  display: flex;
+  justify-content: center;
+  padding: 22px 20px;
+}
+header img {
+  width: 190px;
+  height: auto;
+  display: block;
+}
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 24px 96px;
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+.code {
+  margin: 0 0 14px;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(14, 14, 15, 0.6);
+}
+h1 {
+  margin: 0;
+  font:
+    400 clamp(36px, 6vw, 56px)/1.08 'Marcellus',
+    Georgia,
+    serif;
+  letter-spacing: -0.01em;
+}
+p.lead {
+  margin: 18px 0 34px;
+  color: rgba(14, 14, 15, 0.72);
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+.acts a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid #0e0e0f;
+  color: #0e0e0f;
+}
+.acts a.primary {
+  background: #0e0e0f;
+  color: #f4f2ed;
+}
+.acts a:focus-visible {
+  outline: 2px solid #0e0e0f;
+  outline-offset: 3px;
+}

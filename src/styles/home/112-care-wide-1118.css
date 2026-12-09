@@ -1,0 +1,92 @@
+/* Ported from /assets/css/care-wide-1118.css (original <link> #112). */
+/* 18 Nov (Sudhakar call + WhatsApp 14:44 "realign this part"): the tall portrait left the right half empty and the chips ran off the
+   edge on his laptop. Care now shows the centre's own service rooms in a wider photo panel (HBOT, sauna + plunge on hover, IV lounge,
+   skin analysis room) and a tighter text column whose chips always wrap. Scroll story (care-scroll-story.js) unchanged. */
+@media (min-width: 1100px) {
+  html body:not(#_):not(#_) #care.cf.care-is-pinned .cf-fig {
+    width: 57% !important;
+  }
+  html body:not(#_):not(#_) #care.cf.care-is-pinned .cf-body {
+    left: calc(57% + clamp(40px, 4.4vw, 84px)) !important;
+    right: var(--site-gutter, 40px) !important;
+    width: auto !important;
+    max-width: 560px !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  html body:not(#_):not(#_) #care.cf.care-is-pinned .cf-fig {
+    width: 50% !important;
+  }
+  html body:not(#_):not(#_) #care.cf.care-is-pinned .cf-body {
+    left: calc(50% + 32px) !important;
+    right: var(--site-gutter, 24px) !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+}
+html body:not(#_):not(#_) #care.cf .cf-chips {
+  position: relative !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  max-width: 100% !important;
+}
+html body:not(#_):not(#_) #care.cf .cf-chips li {
+  max-width: 100%;
+}
+html body:not(#_):not(#_) #care.cf .cf-chip {
+  white-space: normal;
+  text-align: left;
+}
+html body:not(#_):not(#_) #care.cf .cf-fig img {
+  object-position: 50% 50% !important;
+}
+html body:not(#_):not(#_) #care.cf:not(.care-is-pinned) .cf-fig {
+  position: relative;
+}
+/* chip hover/focus swaps the photo where the room exists (Longevity: sauna + cold plunge) */
+html body:not(#_):not(#_) #care.cf .cf-fig .cf-alt {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease !important;
+  pointer-events: none;
+}
+html
+  body:not(#_):not(#_)
+  #care.cf
+  .cf-fig[data-show='longevity-heat-cold']
+  .cf-alt[data-for='longevity-heat-cold'] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body:not(#_):not(#_) #care.cf .cf-fig .cf-alt {
+    transition: none !important;
+  }
+}
+/* mid-size laptops (Sudhakar's ~1229 px): keep the three tabs on one line */
+@media (min-width: 1100px) and (max-width: 1365px) {
+  html body:not(#_):not(#_) #care.cf.care-is-pinned .cf-fig {
+    width: 54% !important;
+  }
+  html body:not(#_):not(#_) #care.cf.care-is-pinned .cf-body {
+    left: calc(54% + 44px) !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 1365px) {
+  html body:not(#_):not(#_) #care.care-is-pinned .care-story-nav {
+    gap: 10px 18px !important;
+    flex-wrap: nowrap !important;
+  }
+  html body:not(#_):not(#_) #care.care-is-pinned .care-story-nav button {
+    white-space: nowrap;
+    letter-spacing: 0.04em !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  html body:not(#_):not(#_) #care.care-is-pinned .care-story-nav button {
+    font-size: 11px !important;
+  }
+}

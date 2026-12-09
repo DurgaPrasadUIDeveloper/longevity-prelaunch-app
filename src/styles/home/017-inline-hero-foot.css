@@ -1,0 +1,5 @@
+/* Ported from the inline <style> block #17 of index.html. */
+/* Hero copy now stands alone, without the registration button or highlights. */
+.hero-foot .hero-text {
+  margin-bottom: 0;
+}

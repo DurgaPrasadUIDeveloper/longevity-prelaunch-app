@@ -1,0 +1,58 @@
+/* Ported from /assets/css/dd-rooms-169-1119.css (original <link> #31). */
+html[lang]
+  body.yl-detail-page:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_)
+  #stations
+  .dd-station-image {
+  aspect-ratio: 3 / 1 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  height: auto !important;
+}
+html[lang]
+  body.yl-detail-page:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_)
+  #stations
+  .dd-station-image
+  img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: 50% 50% !important;
+}
+@media (max-width: 767px) {
+  html[lang]
+    body.yl-detail-page:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_)
+    #stations
+    .dd-station-image {
+    aspect-ratio: 16 / 9 !important;
+  }
+}

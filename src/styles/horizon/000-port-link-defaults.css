@@ -1,0 +1,25 @@
+/*
+ * The Book controls, pathway tabs and menu CTA were <button> / <summary> on the static page and are links here. These
+ * zero-specificity rules give the links the browser defaults those elements had (and drop the link underline), so
+ * every site rule below still wins exactly as before.
+ */
+:where(.ht-tabs > a, .dd-next-actions > a.dd-button, a.mnav-cta) {
+  display: inline-block;
+  box-sizing: border-box;
+  cursor: default;
+  text-align: center;
+  text-decoration: none;
+  text-indent: 0;
+  text-rendering: auto;
+  text-shadow: none;
+  text-transform: none;
+  letter-spacing: normal;
+  word-spacing: normal;
+  line-height: normal;
+}
+
+:where(.dd-register-picker > a) {
+  display: list-item;
+  list-style: none;
+  text-decoration: none;
+}

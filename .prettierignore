@@ -1,0 +1,6 @@
+.next
+node_modules
+public
+docs/audit-notes
+src/content
+package-lock.json

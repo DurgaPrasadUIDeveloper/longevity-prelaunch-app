@@ -1,0 +1,22 @@
+/* Ported from /assets/css/care-phone-steps-1117.css (original <link> #67). */
+/* 17 Nov (Shali, mobile QC): Care on phones switches in steps (care-scroll-story.js). The photo wipes in and the
+   copy fades: the old copy leaves fast, the new copy arrives after it, so the two never overlap and nothing is blank. */
+@media (max-width: 767px) {
+  html body #care.cf.care-is-phone .cf-tile .cf-fig {
+    transition:
+      transform 0.55s cubic-bezier(0.22, 0.7, 0.2, 1),
+      clip-path 0.55s cubic-bezier(0.22, 0.7, 0.2, 1) !important;
+  }
+  html body #care.cf.care-is-phone .cf-tile .cf-body > :not(.care-story-nav) {
+    transition: opacity 0.18s ease !important;
+  }
+  html body #care.cf.care-is-phone .cf-tile.care-current .cf-body > :not(.care-story-nav) {
+    transition: opacity 0.32s ease 0.18s !important;
+  }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  html body #care.cf.care-is-phone .cf-tile .cf-fig,
+  html body #care.cf.care-is-phone .cf-tile .cf-body > * {
+    transition: none !important;
+  }
+}

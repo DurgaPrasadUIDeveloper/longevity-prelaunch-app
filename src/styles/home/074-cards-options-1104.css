@@ -1,0 +1,22 @@
+/* Ported from /assets/css/cards-options-1104.css (original <link> #74). */
+/* 4 Nov (Shali: MyHealth and "Ninety days" cards look a little odd on the light ground): three card fills to choose
+   from: 1 Paper is the default (Shali, 4 Nov); ?cards=2 or 3 shows the others, ?cards=0 the previous fill. Brand palette only, lighter than the section ground,
+   no outlines or shadows.
+   1 Paper     near-white starlight, the quietest
+   2 Gold glow starlight with a warm gold glow rising from one corner
+   3 Sand fade starlight at the top easing into sand at the foot */
+html[data-cards='1'] body :is(#myhealth.mh-pastel .mh-card, #programs.pg .pg-card) {
+  background: linear-gradient(165deg, #f9f7f3 0%, #f3efe7 100%) !important;
+}
+html[data-cards='2'] body :is(#myhealth.mh-pastel .mh-card, #programs.pg .pg-card) {
+  background:
+    radial-gradient(
+      120% 90% at 100% 100%,
+      rgba(231, 192, 137, 0.42) 0%,
+      rgba(231, 192, 137, 0) 62%
+    ),
+    #f6f3ed !important;
+}
+html[data-cards='3'] body :is(#myhealth.mh-pastel .mh-card, #programs.pg .pg-card) {
+  background: linear-gradient(180deg, #f8f5ef 0%, #f2eadd 55%, #eadcc4 100%) !important;
+}

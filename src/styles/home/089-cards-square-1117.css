@@ -1,0 +1,63 @@
+/* Ported from /assets/css/cards-square-1117.css (original <link> #89). */
+/* 17 Nov (Shali: "remove round corners and adjust card height"): every card and panel is square (buttons keep their
+   rounded shape); heights unchanged. */
+html[lang]
+  body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+  :is(
+    #beyond .bh-list,
+    #beyond .dd-addon,
+    #beyond .dd-addon-image,
+    #care .care-canvas,
+    #care .cf-fig,
+    #programs .pg-card,
+    #myhealth .mh-card,
+    #about article,
+    #faq details
+  ) {
+  border-radius: 0 !important;
+  corner-shape: initial !important;
+}
+
+/* 17 Nov (Shali: "no rounded buttons"): every button, pill, arrow box and form field is square too. Only the tiny
+   carousel dots and the round info icon keep their circle. */
+html[lang]
+  body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  )
+  :is(
+    button,
+    .btn,
+    a.qs-more,
+    .cf-chip,
+    .cf-register,
+    .pg-cta,
+    .hdr-cta,
+    .hero-cta-primary,
+    .hero-assess,
+    .qx-arrow,
+    .dd-addon-cta,
+    .mnav-cta,
+    input,
+    select,
+    textarea,
+    .reg-submit,
+    [class*='arrow'],
+    [class*='-cta']
+  ):not(.hero-tip-btn):not([class*='dot']),
+html[lang]
+  body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  )
+  dialog
+  :is(button, input, select, textarea) {
+  border-radius: 0 !important;
+  corner-shape: initial !important;
+}
+html[lang]
+  body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  )
+  :is(.faq-ic, .ft-social-link, .yl-skip, .hero-tip, dialog, dialog li, dialog span, dialog label) {
+  border-radius: 0 !important;
+  corner-shape: initial !important;
+}

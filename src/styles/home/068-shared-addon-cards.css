@@ -1,0 +1,199 @@
+/* Ported from /assets/css/shared-addon-cards.css (original <link> #68). */
+/* The same full-image optional-test card on the homepage and assessment page. */
+html body :is(#beyond, #diagnostic-addons) .yl-addon-card {
+  --addon-paper: #f4f2ed;
+  --addon-tint: #e9e4da;
+  --addon-ink: #0e0e0f;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  min-width: 0;
+  height: clamp(500px, 68svh, 580px);
+  min-height: 500px;
+  margin: 0;
+  padding: 100px 28px 28px;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--site-card-radius);
+  corner-shape: var(--site-corner-shape);
+  background: #28241f;
+  color: var(--addon-paper);
+  list-style: none;
+  scroll-snap-align: start;
+}
+html body :is(#beyond, #diagnostic-addons) .yl-addon-card .dd-addon-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  overflow: hidden;
+}
+html body :is(#beyond, #diagnostic-addons) .yl-addon-card :is(.dd-addon-category, .dd-focus) {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 8px 13px;
+  margin: 0;
+  border: 1px solid rgba(244, 242, 237, 0.19);
+  border-radius: 999px;
+  background: linear-gradient(145deg, rgba(46, 43, 38, 0.58), rgba(14, 14, 15, 0.66));
+  box-shadow:
+    inset 0 1px 0 rgba(244, 242, 237, 0.14),
+    0 4px 16px rgba(0, 0, 0, 0.06);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  color: var(--addon-paper);
+  font: 400 13px/18px var(--f-text);
+  letter-spacing: 0;
+  text-transform: none;
+}
+html body :is(#beyond, #diagnostic-addons) .yl-addon-card .dd-addon-category {
+  position: absolute;
+  top: 26px;
+  left: 26px;
+  max-width: calc(100% - 52px);
+}
+html body :is(#beyond, #diagnostic-addons) .yl-addon-card .dd-addon-title {
+  align-self: stretch;
+  margin: auto 0 0;
+  padding: 0;
+}
+html body :is(#beyond, #diagnostic-addons) .yl-addon-card .dd-addon-title h3 {
+  margin: 0;
+  min-height: 0;
+  height: auto;
+  color: var(--addon-paper);
+  -webkit-text-fill-color: currentColor;
+  font: 400 32px/36px var(--f-display);
+  letter-spacing: -0.035em;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.15);
+}
+html body :is(#beyond, #diagnostic-addons) .yl-addon-card .dd-addon-copy {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 0;
+  margin: 12px 0 0;
+  padding: 0;
+}
+html body :is(#beyond, #diagnostic-addons) .yl-addon-card .dd-addon-copy > p:first-child {
+  margin: 0;
+  min-height: 0;
+  height: auto;
+  color: rgba(244, 242, 237, 0.9);
+  font: 400 16px/24px var(--f-text);
+  letter-spacing: 0;
+}
+html body :is(#beyond, #diagnostic-addons) .yl-addon-card .dd-addon-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+}
+html body :is(#beyond, #diagnostic-addons) .yl-addon-card .dd-focus {
+  align-self: center;
+  font-size: 12px;
+  line-height: 17px;
+}
+html body :is(#beyond, #diagnostic-addons) .yl-addon-card .dd-addon-cta {
+  flex: 0 0 48px;
+  display: grid;
+  place-items: center;
+  position: static;
+  width: 48px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 24px;
+  corner-shape: var(--site-corner-shape);
+  color: var(--addon-ink);
+  background: var(--addon-paper);
+  text-decoration: none;
+  opacity: 1;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease;
+}
+html body :is(#beyond, #diagnostic-addons) .yl-addon-card .dd-addon-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+html body :is(#beyond, #diagnostic-addons) .yl-addon-card .dd-addon-cta svg {
+  width: 24px;
+  height: 24px;
+  transform: none;
+}
+html body :is(#beyond, #diagnostic-addons) .yl-addon-card:has(.dd-addon-cta:focus-visible) {
+  outline: 2px solid #806039;
+  outline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  html body :is(#beyond, #diagnostic-addons) .yl-addon-card .dd-addon-cta {
+    opacity: 0;
+  }
+  html
+    body
+    :is(#beyond, #diagnostic-addons)
+    .yl-addon-card:is(:hover, :focus-within)
+    .dd-addon-cta {
+    opacity: 1;
+  }
+  html body :is(#beyond, #diagnostic-addons) .yl-addon-card .dd-addon-cta:hover {
+    background: #e7c089;
+  }
+}
+@media (max-width: 767px) {
+  html body :is(#beyond, #diagnostic-addons) .yl-addon-card {
+    height: 500px;
+    min-height: 500px;
+    padding: 90px 24px 24px;
+  }
+  html body :is(#beyond, #diagnostic-addons) .yl-addon-card .dd-addon-category {
+    top: 22px;
+    left: 22px;
+    max-width: calc(100% - 44px);
+  }
+  html body :is(#beyond, #diagnostic-addons) .yl-addon-card .dd-addon-title h3 {
+    font-size: 28px;
+    line-height: 32px;
+  }
+  html body :is(#beyond, #diagnostic-addons) .yl-addon-card .dd-addon-footer {
+    margin-top: 16px;
+  }
+  /* Touch layouts expose the action without relying on hover. */
+  html body :is(#beyond, #diagnostic-addons) .yl-addon-card .dd-addon-cta {
+    opacity: 1;
+  }
+}
+@media (max-width: 359px) {
+  html body :is(#beyond, #diagnostic-addons) .yl-addon-card {
+    padding-inline: 20px;
+  }
+  html body :is(#beyond, #diagnostic-addons) .yl-addon-card .dd-addon-title h3 {
+    font-size: 26px;
+    line-height: 30px;
+  }
+  html body :is(#beyond, #diagnostic-addons) .yl-addon-card .dd-focus {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body :is(#beyond, #diagnostic-addons) .yl-addon-card .dd-addon-cta {
+    transition: none;
+  }
+}

@@ -1,0 +1,17 @@
+/* Ported from the inline <style> block #110 of index.html. */
+/* 17 Nov (Shali): no 3D gold logo; the hero is a normal block (no sticky pin) */
+#top .home-gold-mark {
+  display: none !important;
+}
+html body .home-hero-track {
+  height: auto !important;
+  margin-bottom: 0 !important;
+}
+html body .home-hero-track #top {
+  position: relative !important;
+}
+@media (min-width: 768px) {
+  html body .hero-assess.home-assess-bar {
+    display: none !important;
+  }
+}

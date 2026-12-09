@@ -1,0 +1,81 @@
+/* Next.js port (not from the static site). The Book controls and the pathway tabs are links now (they were
+   <summary> and <button>). The rules of 073-site-audit-1104.css that styled those elements, rewritten for the links, at the same
+   place in the cascade. */
+html body.yl-detail-page .dd-register-picker > a:where(.dd-register-picker > *) {
+  min-height: 48px;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 400;
+}
+@media (max-width: 479px) {
+  html body.yl-detail-page .dd-register-picker > a:where(.dd-register-picker > *) {
+    padding: 0 11px;
+    font-size: 13px;
+  }
+}
+html
+  body.yl-detail-page
+  :is(
+    .ht-tabs a:where(.ht-tabs > *, .dd-next-actions > .dd-button, .mnav-cta),
+    .dd-station-nav .dd-station-label:where(:not(*))
+  ) {
+  font-size: 14px !important;
+}
+html
+  body
+  :is(main, footer, #register-dialog, .mnav)
+  :is(
+    a:where(:not(*)),
+    a:where(.ht-tabs > *, .dd-next-actions > .dd-button, .mnav-cta),
+    a:where(.dd-register-picker > *),
+    input:where(:not(*)),
+    select:where(:not(*)),
+    textarea:where(:not(*)),
+    .cf-chip:where(:not(*)),
+    .faq-q:where(:not(*)),
+    .faq-ic:where(:not(*)),
+    .dd-pathway:where(:not(*)),
+    .dd-addon-cta:where(:not(*)),
+    .dd-text-button:where(:not(*)),
+    .mh-btn:where(:not(*)),
+    .care-card-register:where(:not(*))
+  ):not(.hdr-logo) {
+  transition-duration: 0.2s !important;
+  transition-timing-function: var(--site-ease-ui) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html
+    body
+    :is(main, footer, #register-dialog, .mnav)
+    :is(
+      a:where(:not(*)),
+      a:where(.ht-tabs > *, .dd-next-actions > .dd-button, .mnav-cta),
+      a:where(.dd-register-picker > *),
+      input:where(:not(*)),
+      .cf-chip:where(:not(*)),
+      .faq-q:where(:not(*))
+    ) {
+    transition-duration: 0.01s !important;
+  }
+}
+@media (max-width: 767px) {
+  html
+    body.yl-detail-page
+    #stations
+    .ht-tabs
+    a:where(.ht-tabs > *, .dd-next-actions > .dd-button, .mnav-cta) {
+    flex: 1 1 0;
+    white-space: nowrap;
+    min-height: 48px;
+    padding: 0 8px;
+  }
+}
+/* The footer legal links moved from /privacy-policy.html and /terms-of-use.html; the rule keyed on the old href. */
+html body.yl-detail-page footer a[href='/privacy-policy'],
+html body.yl-detail-page footer a[href='/terms-of-use'] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}

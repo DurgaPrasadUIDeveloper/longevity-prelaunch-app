@@ -1,0 +1,203 @@
+import type { Therapy, TherapyGroup } from '@/types/booking';
+
+/*
+ * Wellness sessions. Source: "Yoda Longevity Pricing and Daily Slots - Updated Clinical Packages.pdf"
+ * (3 Dec 2026). Fees in INR before taxes. Slots: 8 am start, block = session + room reset.
+ */
+const img = (n: string) => `/assets/img/well-cinema-${n}-1200.webp`;
+
+export const therapies: readonly Therapy[] = [
+  {
+    id: 'hbot',
+    group: 'oxygen',
+    name: 'Hyperbaric oxygen therapy',
+    line: 'Oxygen in a pressurised chamber, with a session selected by the clinician.',
+    min: 60,
+    block: 90,
+    fee: 15000,
+    img: img('hbot'),
+  },
+  {
+    id: 'hydrogen',
+    group: 'oxygen',
+    name: 'Hydrogen inhalation',
+    line: 'A seated inhalation session through a nasal cannula, supervised throughout.',
+    min: 30,
+    block: 40,
+    fee: 10000,
+    img: img('hydrogen'),
+  },
+  {
+    id: 'redlight',
+    group: 'light',
+    name: 'Full-body red light',
+    line: 'Red and near-infrared light in a full-body bed. Gentle warmth, nothing more.',
+    min: 20,
+    block: 30,
+    fee: 10000,
+    img: img('full-light'),
+  },
+  {
+    id: 'led',
+    group: 'light',
+    name: 'Facial LED dome',
+    line: 'A focused light session for the face while you recline with eye protection.',
+    min: 20,
+    block: 30,
+    fee: 5000,
+    img: img('face-dome'),
+  },
+  {
+    id: 'sauna',
+    group: 'heat',
+    name: 'Infrared sauna',
+    line: 'Warmth that builds slowly in the cabin. Good after training.',
+    min: 30,
+    block: 40,
+    fee: 7000,
+    img: img('sauna'),
+  },
+  {
+    id: 'plunge',
+    group: 'heat',
+    name: 'Cold plunge',
+    line: 'A supervised cold-water immersion. Staff guide entry and exit.',
+    min: 10,
+    block: 20,
+    fee: 5000,
+    img: img('plunge'),
+  },
+  {
+    id: 'contrast',
+    group: 'heat',
+    name: 'Contrast therapy',
+    line: 'Sauna and cold plunge together, for guests who already enjoy both.',
+    min: 40,
+    block: 50,
+    fee: 10000,
+    img: img('contrast'),
+  },
+  {
+    id: 'pemf',
+    group: 'recovery',
+    name: 'Full-body PEMF mat',
+    line: 'Rest on a mat that delivers a gentle pulsed magnetic field.',
+    min: 30,
+    block: 40,
+    fee: 6000,
+    img: img('pemf'),
+  },
+  {
+    id: 'compression',
+    group: 'recovery',
+    name: 'Compression boots or sleeve',
+    line: 'Air chambers squeeze and release in sequence for tired legs or arms.',
+    min: 25,
+    block: 35,
+    fee: 5000,
+    img: img('compression'),
+  },
+  {
+    id: 'braingym',
+    group: 'mind',
+    name: 'RLX BrainGym',
+    line: 'A guided power nap on a lounger, with sound and gentle motion.',
+    min: 20,
+    block: 30,
+    fee: 15000,
+    img: img('braingym'),
+  },
+  {
+    id: 'aurasens',
+    group: 'mind',
+    name: 'RLX Aurasens',
+    line: 'Music, coloured light and vibration on a lounger, for quiet rest.',
+    min: 30,
+    block: 40,
+    fee: 15000,
+    img: img('vibro'),
+  },
+  // Booked through the care team ("Enquire"), not online. fee null = fee on enquiry.
+  {
+    id: 'relounge',
+    group: 'recovery',
+    enq: true,
+    name: 'reLounge ZeroG',
+    line: 'A zero-gravity lounger with warmth and gentle stimulation for the back.',
+    min: 20,
+    block: 30,
+    fee: 15000,
+    img: img('relounge'),
+  },
+  {
+    id: 'gvac',
+    group: 'recovery',
+    enq: true,
+    name: 'Gharieni G-Vac',
+    line: 'A lower-body session using cycles of pressure and release.',
+    min: 30,
+    block: 40,
+    fee: 15000,
+    img: img('capsule'),
+  },
+  {
+    id: 'chromozone',
+    group: 'light',
+    enq: true,
+    name: 'MLX ChromoZone',
+    line: 'A relaxation session using coloured light.',
+    min: 30,
+    block: 40,
+    fee: 15000,
+    img: img('chromozone'),
+  },
+  {
+    id: 'standing',
+    group: 'light',
+    enq: true,
+    name: 'Standing red light panel',
+    line: 'A standing red and near-infrared light panel, also used during the Horizon break.',
+    min: 8,
+    block: 15,
+    fee: null,
+    img: img('local-light'),
+  },
+  {
+    id: 'welnamis',
+    group: 'mind',
+    enq: true,
+    name: 'Welnamis',
+    line: 'A quiet rest session with sound and low-frequency vibration.',
+    min: 30,
+    block: 40,
+    fee: null,
+    img: img('vibro'),
+  },
+  {
+    id: 'eleve-chair',
+    group: 'mind',
+    enq: true,
+    name: 'ELEVE vibro-acoustic chair',
+    line: 'A seated session with sound and vibration.',
+    min: 20,
+    block: 30,
+    fee: null,
+    img: img('braingym'),
+  },
+];
+
+export const groups: readonly TherapyGroup[] = [
+  { id: 'oxygen', name: 'Oxygen and hydrogen', line: 'Breathe easy in a supervised setting.' },
+  { id: 'light', name: 'Light', line: 'Red and near-infrared light for skin and comfort.' },
+  { id: 'heat', name: 'Heat and cold', line: 'Sauna, plunge, or both in one visit.' },
+  { id: 'recovery', name: 'Recovery', line: 'For tired legs, back and muscles.' },
+  { id: 'mind', name: 'Mind and body', line: 'Guided rest, sound and gentle motion.' },
+];
+
+/** Sessions bookable online (everything except the enquiry-only ones). */
+export const bookable = (): Therapy[] => therapies.filter((t) => !t.enq);
+
+export const therapyById = (id: string): Therapy | undefined => therapies.find((t) => t.id === id);
+
+/** The three sessions offered under "Stay for a session" on the Horizon tab. */
+export const staySessions = ['sauna', 'compression', 'hbot'] as const;

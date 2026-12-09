@@ -1,0 +1,113 @@
+/* Ported from /assets/css/diagnostics-swap-1103.css (original <link> #53). */
+/* 3 Nov (Shali): Diagnostics (#quiet-story) columns swapped and tightened. Desktop: Horizon Assessment, its facts, Male /
+   Female, Junior and the founding offer on the LEFT; the section title, introduction and the nine organ cards on the RIGHT.
+   Organ cards no longer stretch to the height of the Horizon column (about 23% shorter), so the section follows its
+   content. Below 1001px the groups stack in reading order: title, introduction, organs, then Horizon. Loaded after
+   homepage-direct.css and polish-1103.css. */
+
+/* ---------- desktop: swap ---------- */
+@media (min-width: 1001px) {
+  #quiet-story.da.da-direct .da-board {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: 'horizon title' 'horizon areas' 'addons addons';
+    gap: 28px 56px;
+    align-items: start;
+  }
+  #quiet-story.da.da-direct .da-horizon {
+    padding: 0 40px 0 0;
+    border-left: 0;
+    border-right: 1px solid rgba(233, 228, 218, 0.12);
+  }
+  #quiet-story.da.da-direct .quiet-title {
+    padding-top: 2px;
+  }
+
+  /* organ cards: their own height instead of filling the column */
+  #quiet-story.da.da-direct .da-areas,
+  #quiet-story.da.da-direct .da-areas .quiet-copy {
+    display: block;
+    align-self: start;
+  }
+  #quiet-story.da.da-direct .da-areas .quiet-body-one {
+    margin-bottom: 18px;
+  }
+  #quiet-story.da.da-direct .quiet-scope {
+    margin: 0 0 22px;
+  }
+  #quiet-story.da.da-direct .quiet-areas {
+    flex: none;
+    grid-auto-rows: auto;
+    gap: 12px !important;
+  }
+  #quiet-story.da.da-direct .quiet-areas li {
+    height: 184px !important;
+    min-height: 0;
+    padding: 16px 12px;
+  }
+
+  /* assessment group: less air between heading, facts, cards and offer */
+  #quiet-story.da.da-direct .quiet-points-heading {
+    margin-bottom: 20px !important;
+  }
+  #quiet-story.da.da-direct .qx {
+    gap: 12px;
+  }
+  #quiet-story.da.da-direct .qx-facts {
+    padding-bottom: 16px;
+    margin-bottom: 4px;
+  }
+  #quiet-story.da.da-direct .qx-path:not(.qx-junior) {
+    height: 352px;
+  }
+  #quiet-story.da.da-direct .qx-junior {
+    height: auto;
+    min-height: 184px;
+    padding: 22px 24px;
+  }
+  #quiet-story.da.da-direct .qx-offer {
+    padding: 18px 24px;
+  }
+}
+
+/* ---------- tablet: stacked, shorter organ cards ---------- */
+@media (min-width: 760px) and (max-width: 1000px) {
+  #quiet-story.da.da-direct .quiet-areas li {
+    height: 84px !important;
+    padding: 10px;
+  }
+}
+
+/* ---------- phone: stacked, shorter organ cards ---------- */
+@media (max-width: 759px) {
+  #quiet-story.da.da-direct .da-board {
+    gap: 32px;
+  }
+  #quiet-story.da.da-direct .da-areas .quiet-body-one {
+    margin-bottom: 14px;
+  }
+  #quiet-story.da.da-direct .quiet-scope {
+    margin: 0 0 18px;
+  }
+  #quiet-story.da.da-direct .quiet-areas li {
+    height: 78px !important;
+    padding: 10px 6px;
+    gap: 6px !important;
+  }
+  #quiet-story.da.da-direct .da-horizon {
+    padding-top: 24px;
+  }
+  #quiet-story.da.da-direct .qx-junior {
+    height: auto;
+    min-height: 176px;
+    padding: 18px 20px;
+  }
+}
+@media (max-width: 389px) {
+  #quiet-story.da.da-direct .quiet-areas li {
+    height: 82px !important;
+  }
+  #quiet-story.da.da-direct .qx-junior {
+    padding: 16px 18px;
+  }
+}

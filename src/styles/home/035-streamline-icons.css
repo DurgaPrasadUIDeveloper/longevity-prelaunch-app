@@ -1,0 +1,56 @@
+/* Ported from /assets/css/streamline-icons.css (original <link> #35). */
+/* Streamline HQ Flex Line icons (30 Oct, Shali: replace the Google icons). Each icon is an SVG from Streamline (licensed via
+   the Mr Yoda Streamline account) in /assets/icons/sl/, drawn as a CSS mask: the element's colour, or its gradient where a
+   section sets one (coverage carousel, Beyond, story cards), fills the line. Size = font-size (1em square). */
+.sl {
+  display: inline-block;
+  flex: none;
+  width: 1em !important;
+  height: 1em !important;
+  overflow: hidden;
+  vertical-align: -0.125em;
+  background-color: currentColor !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-mask: var(--sl) center / contain no-repeat;
+  mask: var(--sl) center / contain no-repeat;
+}
+.sl-flip {
+  transform: scaleX(-1);
+}
+/* sizes where the Google icon was an inline SVG or a sprite */
+.quiet-cards .qc-ic.sl {
+  display: block;
+  font-size: 44px;
+  margin: 0 0 16px;
+  color: transparent;
+  background-image: linear-gradient(135deg, var(--void) 0%, #6e5638 55%, #c99d62 100%);
+}
+@media (max-width: 759px) {
+  .quiet-cards .qc-ic.sl {
+    font-size: 36px;
+    margin-bottom: 10px;
+  }
+}
+.mh-btn .sl,
+.wl-btn .sl {
+  font-size: 22px;
+}
+.hz-cbtn .sl {
+  font-size: 20px;
+}
+.reg-close .sl,
+.cg-close .sl,
+.ad-close .sl,
+.demo-close .sl {
+  font-size: 18px;
+}
+.reg-done .sl {
+  font-size: 28px;
+}
+@media (forced-colors: active) {
+  .sl {
+    background: CanvasText !important;
+    forced-color-adjust: none;
+  }
+}

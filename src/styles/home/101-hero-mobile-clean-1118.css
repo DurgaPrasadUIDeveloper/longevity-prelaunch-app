@@ -1,0 +1,975 @@
+/* Ported from /assets/css/hero-mobile-clean-1118.css (original <link> #101). */
+/* 18 Nov, round 2 (Shali: round 1 "all clumsy, I need more clean, more breathable space, more unique").
+   Phones only (<=767 px), preview with ?hm=1..5; without ?hm nothing here applies.
+   Idea for all five: the photo gets room. The hero (exactly one screen, 100svh) carries only the title and one button;
+   the rest of the hero copy (same words: line, assessment link, the four facts and the My Health note) sits in a calm
+   white block (.hero-after) that slides up over the photo as you scroll. The hero copies of those are hidden on phones,
+   so nothing is read twice. Round 1 is kept in work/rejected-1118. */
+.hero-after {
+  display: none;
+}
+@media (max-width: 767px) {
+  /* shared */
+  html[data-hm][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top {
+    height: 100svh !important;
+    min-height: 100svh !important;
+    max-height: none !important;
+  }
+  html[data-hm][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    :is(.hero-sub, .hero-assess, .hero-facts, .hero-tip-phone, .hero-foot) {
+    display: none !important;
+  }
+  html[data-hm][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-film {
+    top: var(--hp-top) !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+  html[data-hm][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-film
+    .hero-film-photo {
+    transform: none !important;
+    object-position: 50% 50% !important;
+  }
+  html[data-hm][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-inner {
+    top: var(--hp-top) !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    padding: 0 20px calc(28px + env(safe-area-inset-bottom)) !important;
+  }
+  html[data-hm][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    #hero-h {
+    position: static !important;
+    transform: none !important;
+    width: auto !important;
+    max-width: 340px !important;
+    margin: 0 0 22px !important;
+    text-align: left !important;
+  }
+  html[data-hm][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    #hero-h,
+  html[data-hm][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    #hero-h
+    * {
+    line-height: 1.06 !important;
+    letter-spacing: -0.025em !important;
+    text-align: left !important;
+    text-wrap: balance !important;
+  }
+  html[data-hm][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-ctas {
+    display: flex !important;
+    margin: 0 !important;
+    width: auto !important;
+    align-self: stretch !important;
+  }
+  html[data-hm][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-cta-primary {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    height: 50px !important;
+    min-height: 50px !important;
+    padding: 0 24px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    text-decoration: none !important;
+    text-shadow: none !important;
+    font-size: 12px !important;
+    letter-spacing: 0.1em !important;
+    background: #e9e4da !important;
+    color: #0e0e0f !important;
+    -webkit-text-fill-color: #0e0e0f !important;
+  }
+  html[data-hm][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    .hero-after {
+    display: block !important;
+    position: relative !important;
+    z-index: 3 !important;
+    background: #fff !important;
+    color: #0e0e0f !important;
+    padding: 44px 20px 60px !important;
+  }
+  html[data-hm][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    .hero-after
+    .ha-sub {
+    margin: 0 0 20px !important;
+    max-width: 34ch !important;
+    font-size: 18px !important;
+    line-height: 1.55 !important;
+    color: #27272c !important;
+  }
+  html[data-hm][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    .hero-after
+    .ha-assess {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 44px !important;
+    font-size: 13px !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: #0e0e0f !important;
+    text-decoration: underline !important;
+    text-underline-offset: 6px !important;
+    text-decoration-thickness: 1px !important;
+  }
+  html[data-hm][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    .hero-after
+    .ha-facts {
+    list-style: none !important;
+    margin: 32px 0 0 !important;
+    padding: 0 !important;
+    border-bottom: 1px solid rgba(14, 14, 15, 0.12) !important;
+  }
+  html[data-hm][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    .hero-after
+    .ha-facts
+    li {
+    margin: 0 !important;
+    padding: 17px 0 !important;
+    border-top: 1px solid rgba(14, 14, 15, 0.12) !important;
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+    color: #0e0e0f !important;
+  }
+  html[data-hm][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    .hero-after
+    .ha-note {
+    display: block !important;
+    margin-top: 6px !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    color: #62626c !important;
+  }
+
+  /* 1 Gallery: the photo hangs in white space like a print on a wall; title and button sit under it like a museum label */
+  html[data-hm='1'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    background: #fff !important;
+    padding: calc(var(--hp-top) + 6px) 0 0 !important;
+  }
+  html[data-hm='1'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-film {
+    position: relative !important;
+    inset: auto !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    margin: 0 20px !important;
+    width: auto !important;
+    background: #f2f2f2 !important;
+  }
+  html[data-hm='1'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-film::after {
+    display: none !important;
+  }
+  html[data-hm='1'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-film
+    .hero-film-photo {
+    object-position: 60% 50% !important;
+  }
+  html[data-hm='1'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-inner {
+    position: relative !important;
+    inset: auto !important;
+    flex: none !important;
+    background: #fff !important;
+    padding: 24px 20px calc(26px + env(safe-area-inset-bottom)) !important;
+  }
+  html[data-hm='1'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    #hero-h,
+  html[data-hm='1'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    #hero-h
+    * {
+    font-size: clamp(26px, 7.4vw, 30px) !important;
+    color: #0e0e0f !important;
+    -webkit-text-fill-color: #0e0e0f !important;
+    text-shadow: none !important;
+  }
+  html[data-hm='1'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    #hero-h {
+    margin-bottom: 20px !important;
+  }
+  html[data-hm='1'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-cta-primary {
+    background: #0e0e0f !important;
+    color: #e9e4da !important;
+    -webkit-text-fill-color: #e9e4da !important;
+  }
+
+  /* 2 Melt: the white header melts into the bright ceiling; the title sits there in ink; nothing else on the photo but one button */
+  html[data-hm='2'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-film::after {
+    inset: 0 !important;
+    background:
+      linear-gradient(
+        180deg,
+        #fff 0%,
+        rgba(255, 255, 255, 0.88) 13%,
+        rgba(255, 255, 255, 0.5) 25%,
+        rgba(255, 255, 255, 0) 40%
+      ),
+      linear-gradient(0deg, rgba(14, 14, 15, 0.42) 0%, rgba(14, 14, 15, 0) 24%) !important;
+  }
+  html[data-hm='2'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-inner {
+    justify-content: space-between !important;
+    padding-top: 8px !important;
+  }
+  html[data-hm='2'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    #hero-h {
+    margin: 0 !important;
+    max-width: 310px !important;
+  }
+  html[data-hm='2'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    #hero-h,
+  html[data-hm='2'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    #hero-h
+    * {
+    font-size: clamp(32px, 9.4vw, 40px) !important;
+    color: #0e0e0f !important;
+    -webkit-text-fill-color: #0e0e0f !important;
+    text-shadow: none !important;
+  }
+  html[data-hm='2'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-cta-primary {
+    width: 100% !important;
+  }
+
+  /* 3 Big type: one oversized, light title over the foot of the photo and a single quiet link; the photo does the rest */
+  html[data-hm='3'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-film::after {
+    inset: 0 !important;
+    background: linear-gradient(
+      180deg,
+      rgba(14, 14, 15, 0) 42%,
+      rgba(14, 14, 15, 0.66) 100%
+    ) !important;
+  }
+  html[data-hm='3'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-inner {
+    padding-bottom: calc(30px + env(safe-area-inset-bottom)) !important;
+  }
+  html[data-hm='3'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    #hero-h {
+    max-width: none !important;
+    margin-bottom: 26px !important;
+  }
+  html[data-hm='3'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    #hero-h,
+  html[data-hm='3'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    #hero-h
+    * {
+    font-size: clamp(42px, 12.6vw, 54px) !important;
+    line-height: 0.98 !important;
+    letter-spacing: -0.04em !important;
+    font-weight: 300 !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    text-shadow: 0 1px 24px rgba(14, 14, 15, 0.25) !important;
+  }
+  html[data-hm='3'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-cta-primary {
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    text-decoration: underline !important;
+    text-underline-offset: 7px !important;
+    text-decoration-thickness: 1px !important;
+    font-size: 13px !important;
+  }
+
+  /* 4 Paper top: a white band under the header holds the title and the line in ink; the photo fills the rest, one button at its foot */
+  html[data-hm='4'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    background: #fff !important;
+    padding: var(--hp-top) 0 0 !important;
+  }
+  html[data-hm='4'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-film {
+    position: relative !important;
+    inset: auto !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    width: 100% !important;
+  }
+  html[data-hm='4'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-film::after {
+    inset: 0 !important;
+    background: linear-gradient(0deg, rgba(14, 14, 15, 0.4) 0%, rgba(14, 14, 15, 0) 30%) !important;
+  }
+  html[data-hm='4'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-film
+    .hero-film-photo {
+    object-position: 62% 55% !important;
+  }
+  html[data-hm='4'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-inner {
+    position: static !important;
+    order: -1 !important;
+    flex: none !important;
+    justify-content: flex-start !important;
+    background: #fff !important;
+    padding: 18px 20px 24px !important;
+  }
+  html[data-hm='4'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    #hero-h {
+    margin-bottom: 12px !important;
+  }
+  html[data-hm='4'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    #hero-h,
+  html[data-hm='4'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    #hero-h
+    * {
+    font-size: clamp(28px, 8vw, 32px) !important;
+    color: #0e0e0f !important;
+    -webkit-text-fill-color: #0e0e0f !important;
+    text-shadow: none !important;
+  }
+  html[data-hm='4'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-sub {
+    display: block !important;
+    margin: 0 !important;
+    max-width: 36ch !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    color: #62626c !important;
+    -webkit-text-fill-color: #62626c !important;
+    text-shadow: none !important;
+  }
+  html[data-hm='4'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    .hero-after
+    .ha-sub {
+    display: none !important;
+  }
+  html[data-hm='4'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-ctas {
+    position: absolute !important;
+    left: 20px !important;
+    right: 20px !important;
+    bottom: calc(22px + env(safe-area-inset-bottom)) !important;
+    z-index: 4 !important;
+  }
+  html[data-hm='4'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-cta-primary {
+    width: 100% !important;
+  }
+
+  /* 5 Peek: photo and title only; the white block already peeks up from the foot (with a small handle), inviting the scroll */
+  html[data-hm='5'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-film::after {
+    inset: 0 !important;
+    background: linear-gradient(
+      180deg,
+      rgba(14, 14, 15, 0) 38%,
+      rgba(14, 14, 15, 0.55) 100%
+    ) !important;
+  }
+  html[data-hm='5'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-inner {
+    padding-bottom: calc(118px + env(safe-area-inset-bottom)) !important;
+  }
+  html[data-hm='5'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    #hero-h,
+  html[data-hm='5'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    #hero-h
+    * {
+    font-size: clamp(32px, 9.4vw, 38px) !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    text-shadow: 0 1px 18px rgba(14, 14, 15, 0.3) !important;
+  }
+  html[data-hm='5'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    #top
+    .hero-cta-primary {
+    height: 46px !important;
+    min-height: 46px !important;
+  }
+  html[data-hm='5'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    .hero-after {
+    top: calc(-88px - env(safe-area-inset-bottom)) !important;
+    margin-bottom: calc(-88px - env(safe-area-inset-bottom)) !important;
+    padding-top: 34px !important;
+  }
+  html[data-hm='5'][lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_)
+    .hero-after::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 12px !important;
+    left: 50% !important;
+    width: 36px !important;
+    height: 4px !important;
+    margin-left: -18px !important;
+    border-radius: 2px !important;
+    background: rgba(14, 14, 15, 0.18) !important;
+  }
+}

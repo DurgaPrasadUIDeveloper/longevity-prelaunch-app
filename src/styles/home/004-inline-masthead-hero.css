@@ -1,0 +1,961 @@
+/* Ported from the inline <style> block #4 of index.html. */
+/* Hero-only deploy (23 Oct): one screen, edge to edge. On iPhone the page background shows in Safari's status-bar and
+     toolbar areas, so it is Void, and the hero fills the large viewport so it runs behind Safari's floating toolbar. */
+html,
+body {
+  background: var(--void);
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+} /* v4: the page scrolls (portal transition) */
+/* 27 Oct: no CSS smooth scrolling here (site.css turns it on). With it, every programmatic scroll animates, including
+     ScrollTrigger's own scroll restore while re-measuring the pinned portal, which left the pin wrong after a resize.
+     The header link smooth-scrolls itself (assessment.js). */
+html {
+  scroll-behavior: auto !important;
+}
+html {
+  color: var(--star);
+}
+.hero {
+  height: 100vh;
+  min-height: 100vh;
+}
+@supports (height: 100lvh) {
+  .hero {
+    height: 100lvh;
+    min-height: 100lvh;
+  }
+}
+.masthead {
+  padding-top: env(safe-area-inset-top);
+}
+.hero-inner {
+  padding-bottom: calc(71px + env(safe-area-inset-bottom));
+}
+@supports (height: 100lvh) {
+  .hero-inner {
+    padding-bottom: calc(71px + env(safe-area-inset-bottom) + (100lvh - 100svh));
+  }
+}
+@media (min-width: 760px) and (min-aspect-ratio: 6/5) {
+  .hero-inner {
+    padding-bottom: calc(clamp(71px, 17vh, 190px) + env(safe-area-inset-bottom));
+  }
+} /* light as centre line */
+@media (max-width: 759px) {
+  .hero-inner {
+    padding-bottom: calc(48px + env(safe-area-inset-bottom));
+  }
+  @supports (height: 100lvh) {
+    .hero-inner {
+      padding-bottom: calc(48px + env(safe-area-inset-bottom) + (100lvh - 100svh));
+    }
+  }
+}
+/* v2 (26 Oct): no announcement strip; the header itself is dark frosted glass (translucent Void + blur + a fine
+     Starlight hairline), running up under the iPhone status bar. */
+:root {
+  --strip-h: 0px;
+}
+/* Margins like biograph.com (measured 26 Oct): full width, 60 px sides at 1440 (was 80 = 1360 container + 40),
+     easing down on smaller laptops; phones keep 16 px (biograph 15). */
+:root {
+  --max: 100%;
+  --m: clamp(32px, 6vw, 88px);
+} /* 26 Oct: 88 at 1440 (steps: 60, 72) */
+@media (max-width: 759px) {
+  :root {
+    --m: 24px;
+  }
+} /* phones 24 (steps: 16, 20) */
+@media (max-width: 759px) {
+  .hdr {
+    gap: 12px;
+  }
+} /* logo + CTA still fit inside the 24 px margins at 360-390 */
+/* 28 Oct (Shali): equal side columns so the four links sit on the page centre (auto 1fr auto put them 34 px right,
+     the logo column being wider than the button). */
+@media (min-width: 1200px) {
+  .hdr {
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .hdr-logo {
+    justify-self: start;
+  }
+}
+@media (max-width: 374px) {
+  .hdr-logo,
+  .hdr-logo img {
+    width: 136px;
+  }
+} /* small phones (360): smaller wordmark so the CTA keeps its margin */
+.masthead {
+  background: rgba(14, 14, 15, 0.45);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+/* Header hairline (26 Oct): fades out smoothly at the left and right edges, same treatment as the bottom line. */
+.masthead::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(233, 228, 218, 0) 0%,
+    rgba(233, 228, 218, 0.16) 16%,
+    rgba(233, 228, 218, 0.16) 84%,
+    rgba(233, 228, 218, 0) 100%
+  );
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .masthead {
+    background: rgba(14, 14, 15, 0.92);
+  }
+}
+/* Announcement strip (28 Oct): slim warm-charcoal band with soft ivory type (Inter), centred on one line. Shali, 28 Oct:
+     first built in Horizon Gold, changed so the gold CTAs stay the only accent at the top of the page. --ann-h is added only where
+     the top of the page is framed (hero). */
+:root {
+  --ann-h: 34px;
+}
+@media (max-width: 759px) {
+  :root {
+    --ann-h: 32px;
+  }
+}
+.ann {
+  height: var(--ann-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--m);
+  background: #252321;
+  color: #f4f0e8;
+}
+.ann p {
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 400 13px/1 var(--f-text);
+  letter-spacing: 0.01em;
+}
+.ann-short {
+  font-weight: 500;
+}
+@media (max-width: 374px) {
+  .ann p {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+}
+/* Scroll-aware header (28 Oct): strip + navigation move as one. Scrolling down slides the whole masthead up out of view,
+     scrolling up (or reaching the top) brings it back (script at the end, html.hdr-hidden). Reduced motion: a short fade. */
+html.hdr-hidden .masthead {
+  transform: translateY(calc(-100% - 2px));
+}
+/* Buttons: rounded rectangles, not pills. The header CTA is a real Horizon Gold button. */
+.btn {
+  border-radius: 12px;
+  padding: 0 26px;
+} /* text-only buttons (26 Oct): no arrows, even padding */
+.hdr-cta {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: var(--gold);
+  color: var(--void);
+  transition: box-shadow 0.3s;
+}
+.hdr-cta::after {
+  display: none;
+}
+@media (max-width: 759px) {
+  .hdr-cta {
+    height: 44px;
+    padding: 0 14px;
+  }
+} /* 44 px = Apple's minimum tap target */
+/* v2 (26 Oct): headline, paragraph and CTA sit together at the bottom of the hero (the logo and light frame them from
+     above, hero-3d.js "wide" framing); all type one step smaller. */
+:root {
+  --t-lead: clamp(15px, 1.15vw, 17px);
+  --t-body: 15px;
+  --btn-h: 52px;
+}
+@media (max-width: 759px) {
+  :root {
+    --btn-h: 48px;
+  }
+}
+.hero .display {
+  font-size: clamp(34px, 4vw, 66px);
+}
+.hero-text {
+  text-wrap: pretty;
+} /* no single word left on the last line */
+@media (max-width: 759px) {
+  .hero-text {
+    text-wrap: balance;
+  }
+} /* phones: even lines (pretty doesn't always reflow here) */
+.hero .display,
+.hero-text,
+.hero-ctas,
+.hero-open {
+  animation: none;
+} /* no fade-up delay either */
+.hero-poster img {
+  object-position: 50% 50%;
+}
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+/* Interior images cross-fade every three seconds in hero-interiors.js. */
+/* Highlights (26 Oct): three points across the foot of the hero (bottom bar, Shali's pick). A fine line that fades out at
+     both ends and opens softly around the YODA symbol; the first point lines up with the headline's left edge, the middle
+     one sits under the symbol, the last one on the right margin. The copy moves up to make room. Phones: copy + CTA only. */
+.hero-points {
+  list-style: none;
+  margin: 0;
+  padding: 30px 0 0;
+  position: absolute;
+  left: var(--m);
+  right: var(--m);
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  pointer-events: auto;
+}
+.pts-deco {
+  position: absolute;
+  left: var(--m);
+  right: var(--m);
+  bottom: calc(28px + env(safe-area-inset-bottom) + var(--pts-h, 72px));
+  height: 0;
+  pointer-events: none;
+}
+.pts-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  transform-origin: center;
+  background: linear-gradient(
+    90deg,
+    rgba(233, 228, 218, 0) 0%,
+    rgba(233, 228, 218, 0.3) 16%,
+    rgba(233, 228, 218, 0.3) calc(50% - 56px),
+    rgba(233, 228, 218, 0) calc(50% - 30px),
+    rgba(233, 228, 218, 0) calc(50% + 30px),
+    rgba(233, 228, 218, 0.3) calc(50% + 56px),
+    rgba(233, 228, 218, 0.3) 84%,
+    rgba(233, 228, 218, 0) 100%
+  );
+}
+.pts-mark {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 36px;
+  height: 25px;
+  transform: translate(-50%, -50%);
+  color: var(--star);
+  opacity: 0.92;
+}
+.pts-mark svg,
+.portal-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 1099px), (max-aspect-ratio: 6/5) {
+  .pts-deco {
+    display: none;
+  }
+}
+/* Portal layers: hidden at rest, driven by portal.js while the hero is pinned. */
+/* The WebGL canvas is masked to the glass ring; the original DOM photographs remain behind it. Hidden at rest. */
+.portal-glass {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  visibility: hidden;
+  pointer-events: none;
+}
+.hero-inner {
+  z-index: 2;
+}
+.portal-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--void);
+  opacity: 0;
+  pointer-events: none;
+}
+.portal-img {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  will-change: mask-position, mask-size, opacity;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.portal-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.portal-mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 36px;
+  z-index: 4;
+  color: var(--gold, #e7c089);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, width;
+}
+.portal-mark svg {
+  height: auto;
+}
+/* 27 Oct (v2): the portal's last step fades in section 02's own gradient over the full-screen room, so the section can
+     take over on top of this frame without a visible change (assessment.css --as-scrim). */
+.next {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: var(--as-scrim);
+} /* v3: Starlight */
+.hero-points li {
+  text-align: center;
+}
+.hero-points li:first-child {
+  text-align: left;
+}
+.hero-points li:last-child {
+  text-align: right;
+}
+.hero-points b {
+  display: block;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--star);
+  white-space: nowrap;
+}
+.hero-points span {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(233, 228, 218, 0.72);
+  text-wrap: balance;
+}
+@media (min-width: 1100px) and (min-aspect-ratio: 6/5) {
+  .hero-inner {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important;
+  }
+}
+@media (max-width: 1099px), (max-aspect-ratio: 6/5) {
+  .hero-points {
+    display: none;
+  }
+}
+/* Liquid glass capsule: nearly clear glass that bends the photo at its edge (SVG displacement in Chromium; blur +
+     saturation elsewhere), crescent specular highlights instead of a border, a soft drop. No circle, nothing spinning. */
+.lens {
+  position: absolute;
+  top: calc(var(--hdr-h) + 24px + env(safe-area-inset-top));
+  right: var(--m);
+  height: 52px;
+  padding: 0 22px 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(2px) saturate(1.6) brightness(1.08);
+  backdrop-filter: blur(2px) saturate(1.6) brightness(1.08);
+  background: rgba(14, 14, 15, 0.14);
+  box-shadow:
+    inset 1.5px 1.5px 1px -0.5px rgba(255, 255, 255, 0.5),
+    inset -1.5px -1.5px 1.5px -1px rgba(255, 255, 255, 0.2),
+    inset 0 0 16px rgba(255, 255, 255, 0.05),
+    0 12px 30px rgba(14, 14, 15, 0.26);
+}
+html.lg-refract .lens {
+  -webkit-backdrop-filter: url(#lg-refract) saturate(1.6) brightness(1.08);
+  backdrop-filter: url(#lg-refract) saturate(1.6) brightness(1.08);
+}
+.lens::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 55%);
+}
+.lens-mark {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.lens-symbol {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.lens-symbol-still {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: auto;
+  opacity: 0.92;
+  transition: opacity 0.8s ease;
+}
+html.lens-live .lens-symbol {
+  opacity: 1;
+}
+html.lens-live .lens-symbol-still {
+  opacity: 0;
+}
+.lens-text {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: rgba(233, 228, 218, 0.8);
+}
+.lens-text b {
+  font-weight: 500;
+  color: var(--star);
+}
+.lens-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(233, 228, 218, 0.6);
+}
+/* Phones and upright tablets (26 Oct): no capsule. Above the headline it crowded the copy and repeated "Madhapur,
+     Hyderabad" from the paragraph; visibility (not display) keeps the 3D canvas sized so a rotate to landscape never errors. */
+@media (max-width: 759px), (max-aspect-ratio: 6/5) {
+  .lens {
+    visibility: hidden;
+    left: var(--m);
+    right: auto;
+  }
+}
+.lens {
+  visibility: hidden !important;
+} /* 26 Oct: coming-soon capsule HIDDEN at Shali's request until further notice; delete this line to bring it back */
+.hero-badge {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+/* Phones in landscape (short screens, about 320-430 px tall): one-line headline, tighter copy, no capsule, so the copy
+     never runs under the header. */
+@media (max-height: 500px) and (min-aspect-ratio: 6/5) {
+  .hero {
+    min-height: 0 !important;
+  }
+  .lens {
+    visibility: hidden;
+  } /* hidden but sized, so the 3D symbol's canvas never drops to 0 x 0 */
+  .hero .display {
+    font-size: 30px !important;
+    max-width: none !important;
+  }
+  .hero-foot .hero-text {
+    max-width: 640px !important;
+    font-size: 14px !important;
+    margin: 12px 0 18px !important;
+  }
+  .hero-inner {
+    padding-top: calc(var(--ann-h) + var(--hdr-h) + 12px) !important;
+    padding-bottom: calc(22px + env(safe-area-inset-bottom)) !important;
+  }
+  .hero-ctas .btn {
+    height: 46px;
+  }
+}
+/* Scrim: lighter at the top so the room stays clear, darker behind the copy at the bottom. */
+.hero::after {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(14, 14, 15, 0.45) 0%,
+      rgba(14, 14, 15, 0.28) 30%,
+      rgba(14, 14, 15, 0.5) 60%,
+      rgba(14, 14, 15, 0.82) 100%
+    ),
+    linear-gradient(90deg, rgba(14, 14, 15, 0.55) 0%, rgba(14, 14, 15, 0) 55%);
+} /* plus a left wash behind the bottom-left copy */
+/* Bottom blur: frosted layer that fades in smoothly from clear (mid-hero) to full blur at the bottom, behind the copy. */
+.hero-blur {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 55%;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 30%,
+    rgba(0, 0, 0, 0.8) 60%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 30%,
+    rgba(0, 0, 0, 0.8) 60%,
+    #000 100%
+  );
+}
+@media (max-width: 759px) {
+  .hero-blur {
+    height: 60%;
+  }
+}
+.hero-poster::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 14, 15, 0.62);
+} /* same Void scrim as the live scene */
+.btn {
+  font-size: 15px;
+}
+.hdr-nav {
+  font-size: 14px;
+}
+/* Logo hover: the other letters fade and drift away (nearest first) while the O in YODA grows in place into the symbol. */
+.hdr-logo .wm {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: var(--star);
+}
+.wm-l {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 0.4s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i) * 22ms);
+}
+.wm-o {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hdr-logo.wm-play .wm-l {
+  opacity: 0;
+  transform: translateX(calc(var(--s) * 80px)) scale(0.9);
+}
+.hdr-logo.wm-play .wm-o {
+  transform: scale(1.9);
+  transition-delay: 0.08s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hdr-logo:hover .wm-l {
+    opacity: 0;
+    transform: translateX(calc(var(--s) * 80px)) scale(0.9);
+  }
+  .hdr-logo:hover .wm-o {
+    transform: scale(1.9);
+    transition-delay: 0.08s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wm-l,
+  .wm-o {
+    transition: none;
+  }
+}
+/* Menu hover (26 Oct). Shared: the label eases from soft to full Starlight. Styles to compare, ?nav=dot | roll | pill
+     (pill is the default); ?nav=line is the first version (a fine line drawn from the centre). */
+.hdr-nav .hdr-item {
+  position: relative;
+  transition: color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hdr-nav .hdr-item:hover {
+  color: var(--star);
+}
+.nav-t {
+  position: relative;
+  display: inline-block;
+}
+/* line */
+html[data-nav='line'] .hdr-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: rgba(233, 228, 218, 0.7);
+  transform: scaleX(0);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-nav='line'] .hdr-item:hover::after {
+  transform: scaleX(1);
+}
+/* A. dot: a small Horizon Gold dot rises in under the label */
+html[data-nav='dot'] .hdr-item::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+  transform: translateY(4px) scale(0.4);
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-nav='dot'] .hdr-item:hover::after {
+  opacity: 1;
+  transform: none;
+}
+/* B. roll: the label rolls up and a fresh copy rolls in from below */
+html[data-nav='roll'] .hdr-item {
+  overflow: hidden;
+  padding: 0;
+  line-height: 1.6;
+}
+html[data-nav='roll'] .nav-t {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-nav='roll'] .nav-t::after {
+  content: attr(data-t);
+  position: absolute;
+  left: 0;
+  top: 100%;
+  color: var(--star);
+}
+html[data-nav='roll'] .hdr-item:hover .nav-t {
+  transform: translateY(-100%);
+}
+/* C. glass shape: a soft frosted Starlight rounded rectangle (button radius) fades in behind the label (the default) */
+html[data-nav='pill'] .hdr-item::before {
+  content: '';
+  position: absolute;
+  inset: -4px -12px;
+  border-radius: 10px;
+  z-index: -1; /* rounded rectangle like the buttons */
+  background: rgba(233, 228, 218, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(233, 228, 218, 0.06);
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-nav='pill'] .hdr-item:hover::before {
+  opacity: 1;
+  transform: none;
+}
+html[data-nav='pill'] .hdr-nav {
+  isolation: isolate;
+}
+.hdr-cta {
+  font-size: 14px;
+}
+.hero-open {
+  font-size: 14px;
+}
+@media (min-width: 760px) and (min-aspect-ratio: 6/5) {
+  .hero-inner {
+    justify-content: flex-end;
+    padding-top: calc(var(--ann-h) + var(--hdr-h) + 48px);
+    padding-bottom: calc(clamp(56px, 9vh, 104px) + env(safe-area-inset-bottom));
+  }
+  .hero-foot .hero-text {
+    margin: 20px 0 28px;
+  }
+  /* Photo hero (26 Oct): copy bottom left, over the dark wall on the left of the photo; her face stays clear on the right. */
+  .hero-inner {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .hero .display {
+    max-width: 8.5em;
+  }
+  .hero-foot {
+    align-items: flex-start;
+  }
+  .hero-foot .hero-text {
+    max-width: 520px;
+    margin: 20px 0 28px;
+    text-wrap: pretty;
+  }
+}
+/* 27 Oct: the one live menu link (to section 02) looks and hovers exactly like the text items. */
+.hdr-nav a.nav-link {
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.hdr-nav a.nav-link::after {
+  display: none;
+}
+.hdr-nav .hdr-item:has(.nav-link) {
+  cursor: pointer;
+}
+.hdr-nav a.nav-link:focus-visible {
+  outline: 2px solid var(--star);
+  outline-offset: 8px;
+  border-radius: 8px;
+}
+.hdr-logo:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 8px;
+  border-radius: 4px;
+}
+.masthead.is-light .hdr-logo:focus-visible {
+  outline-color: var(--void);
+}
+/* Light header (27 Oct, Shali): over the hero and section 02 the header stays dark frosted glass; once a light section
+     (Physician review onwards) reaches it, it turns into light frosted Starlight with Void text. The CTA becomes a Void
+     button there (Gold never sits on Starlight). Toggled by the small script at the end (.masthead.is-light). */
+.masthead,
+.masthead .hdr-logo .wm,
+.masthead .hdr-nav .hdr-item,
+.masthead::after {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    opacity 0.45s ease;
+}
+.masthead {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+} /* + the header slide (28 Oct) */
+@media (prefers-reduced-motion: reduce) {
+  .masthead {
+    transition:
+      background-color 0.45s ease,
+      color 0.45s ease,
+      opacity 0.2s ease,
+      transform 0s;
+  }
+  html.hdr-hidden .masthead {
+    opacity: 0;
+    transition:
+      background-color 0.45s ease,
+      color 0.45s ease,
+      opacity 0.2s ease,
+      transform 0s linear 0.2s;
+  }
+}
+.masthead.is-light {
+  background: rgba(233, 228, 218, 0.72);
+  color: var(--void);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .masthead.is-light {
+    background: rgba(233, 228, 218, 0.95);
+  }
+}
+.masthead.is-light::after {
+  background: linear-gradient(
+    90deg,
+    rgba(14, 14, 15, 0) 0%,
+    rgba(14, 14, 15, 0.12) 16%,
+    rgba(14, 14, 15, 0.12) 84%,
+    rgba(14, 14, 15, 0) 100%
+  );
+}
+.masthead.is-light .hdr-logo .wm {
+  color: var(--void);
+}
+.masthead.is-light .hdr-nav .hdr-item {
+  color: rgba(14, 14, 15, 0.72);
+}
+.masthead.is-light .hdr-nav .hdr-item:hover {
+  color: var(--void);
+}
+html[data-nav='pill'] .masthead.is-light .hdr-item::before {
+  background: rgba(14, 14, 15, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(14, 14, 15, 0.06);
+}
+.masthead.is-light .hdr-cta {
+  background: var(--void);
+  color: var(--star);
+}
+.masthead.is-light .hdr-cta:hover {
+  background: #2a2a2b;
+  color: var(--star);
+}
+.masthead.is-light .hdr-cta:focus-visible,
+.masthead.is-light a.nav-link:focus-visible {
+  outline-color: var(--void);
+}
+@media (max-width: 759px) {
+  .hdr .hdr-cta {
+    font-size: 13px !important;
+  }
+}
+@media (max-width: 759px) {
+  .hdr .hdr-cta {
+    display: inline-flex !important;
+    font-size: 14px;
+  }
+} /* phones: the text CTA stays; menu items need 1200 px */
+/* Tap areas (27 Oct audit): the logo link was only 7-15 px tall and the desktop links 17 px. Padding offset by an equal
+     negative margin gives each a 44 px (logo) / pill-sized (links) target without moving anything. */
+.hdr-logo {
+  padding-block: 19px;
+  margin-block: -19px;
+}
+.hdr-nav a.nav-link {
+  display: inline-block;
+  padding: 12px 12px;
+  margin: -12px -12px;
+}
+/* Compact section navigation when the full desktop navigation is hidden. */
+@media (max-width: 1199px) {
+  .hdr-end {
+    gap: 8px;
+  }
+  .mobile-nav-toggle:not([hidden]) {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(233, 228, 218, 0.28);
+    border-radius: 10px;
+    background: rgba(233, 228, 218, 0.08);
+    color: var(--star);
+    cursor: pointer;
+  }
+  .mobile-nav-toggle svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+  }
+  .mobile-nav-toggle .mobile-close {
+    display: none;
+  }
+  .mobile-nav-toggle[aria-expanded='true'] .mobile-bars {
+    display: none;
+  }
+  .mobile-nav-toggle[aria-expanded='true'] .mobile-close {
+    display: block;
+  }
+  .masthead.is-light .mobile-nav-toggle {
+    color: var(--void);
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(14, 14, 15, 0.2);
+  }
+}
+@media (max-width: 759px) {
+  .hdr {
+    gap: 8px;
+  }
+  .hdr-end {
+    gap: 4px;
+  }
+  .hdr-logo {
+    width: clamp(108px, 34vw, 136px);
+  }
+}
+@media (max-width: 340px) {
+  .hdr {
+    padding-inline: 16px;
+  }
+  .hdr-logo {
+    width: 96px;
+  }
+  .hdr .hdr-cta {
+    padding-inline: 9px;
+  }
+}
+/* Palette only (23 Oct): Void #0E0E0F, Starlight #E9E4DA, Horizon Gold #E7C089, plus their opacity. Buttons are Horizon Gold
+     with Void text (guidelines: Void on Gold for small items); gold only ever sits on Void. */
+.hero-ctas .btn-light,
+.reg-submit {
+  background: var(--gold);
+  color: var(--void);
+}
+/* Hover (26 Oct): one smooth fill change to a deeper shade of Horizon Gold (#C99D62, Shali asked for a gold shade over
+     Starlight); no ring, no lift. */
+.hdr-cta,
+.hero-ctas .btn-light,
+.reg-submit,
+.reg-done .btn {
+  transition:
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hdr-cta:hover,
+.hero-ctas .btn-light:hover,
+.reg-submit:hover,
+.reg-done .btn:hover {
+  background: #c99d62;
+  color: var(--void);
+  box-shadow: none;
+  transform: none;
+}
+.btn:hover {
+  transform: none;
+}
+.hero-ctas .btn:focus-visible {
+  outline: 2px solid var(--star);
+  outline-offset: 3px;
+}
+@media (max-width: 759px) {
+  .hero-ctas .btn {
+    width: 100%;
+  }
+}

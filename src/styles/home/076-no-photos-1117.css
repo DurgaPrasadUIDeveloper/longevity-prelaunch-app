@@ -1,0 +1,15 @@
+/* Ported from /assets/css/no-photos-1117.css (original <link> #76). */
+/* 17 Nov (Shali): "remove all pictures for now": every photo, video, figure and the My Health phone mockups are hidden
+   (nothing deleted). ?photos=1 shows them again. Logo, icons and the gold brand mark stay. */
+html[data-photos='off'] #top :is(picture, .hero-photo, .hero-video) {
+  display: none !important;
+}
+html[data-photos='off'] #top {
+  background: var(--void, #0e0e0f) !important;
+}
+html[data-photos='off'] #top::after {
+  display: none !important;
+}
+html[data-photos='off'] :is(#quiet-story, #beyond, #care, #final-cta) :is(img, picture, video) {
+  display: none !important;
+}

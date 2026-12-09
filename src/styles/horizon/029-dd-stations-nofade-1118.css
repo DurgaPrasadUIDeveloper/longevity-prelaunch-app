@@ -1,0 +1,143 @@
+/* Ported from /assets/css/dd-stations-nofade-1118.css (original <link> #29). */
+html
+  body.yl-detail-page:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+  #stations
+  .dd-station-image::after,
+html
+  body.yl-detail-page:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+  #stations
+  .dd-station-image::before {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+}
+html
+  body.yl-detail-page:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+  #stations
+  .dd-station-image
+  img {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+@media (min-width: 768px) {
+  html
+    body.yl-detail-page:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+    #stations
+    .dd-station-main {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  html
+    body.yl-detail-page:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+    #stations
+    .dd-station-image {
+    order: -1 !important;
+    margin: 0 !important;
+  }
+  html
+    body.yl-detail-page:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+    #stations
+    .dd-station-heading {
+    order: 0 !important;
+    margin: 28px 0 0 !important;
+    grid-area: auto !important;
+  }
+  html
+    body.yl-detail-page:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+    #stations
+    .dd-station-copy {
+    order: 1 !important;
+  }
+}
+@media (min-width: 768px) {
+  html
+    body.yl-detail-page:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+    #stations
+    .dd-station-heading {
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: left !important;
+    display: block !important;
+    padding: 0 !important;
+  }
+  html
+    body.yl-detail-page:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+    #stations
+    .dd-station-heading
+    > * {
+    margin-left: 0 !important;
+    text-align: left !important;
+    max-width: 60ch;
+  }
+  html
+    body.yl-detail-page:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+    #stations
+    .dd-station-copy {
+    margin-top: 24px !important;
+  }
+}

@@ -1,0 +1,41 @@
+/* Next.js port (not from the static site). The Book controls and the pathway tabs are links now (they were
+   <summary> and <button>). The rules of 089-cards-square-1117.css that styled those elements, rewritten for the links, at the same
+   place in the cascade. */
+html[lang]
+  body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  )
+  :is(
+    a:where(.ht-tabs > *, .dd-next-actions > .dd-button, .mnav-cta),
+    .btn:where(:not(*)),
+    a:where(:not(*)).qs-more:where(:not(*)),
+    .cf-chip:where(:not(*)),
+    .cf-register:where(:not(*)),
+    .pg-cta:where(:not(*)),
+    .hdr-cta:where(:not(*)),
+    .hero-cta-primary:where(:not(*)),
+    .hero-assess:where(:not(*)),
+    .qx-arrow:where(:not(*)),
+    .dd-addon-cta:where(:not(*)),
+    .mnav-cta:where(:not(*)),
+    input:where(:not(*)),
+    select:where(:not(*)),
+    textarea:where(:not(*)),
+    .reg-submit:where(:not(*)),
+    [class*='arrow']:where(:not(*)),
+    [class*='-cta']:where(:not(*))
+  ):not(.hero-tip-btn):not([class*='dot']),
+html[lang]
+  body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  )
+  dialog
+  :is(
+    a:where(.ht-tabs > *, .dd-next-actions > .dd-button, .mnav-cta),
+    input:where(:not(*)),
+    select:where(:not(*)),
+    textarea:where(:not(*))
+  ) {
+  border-radius: 0 !important;
+  corner-shape: initial !important;
+}

@@ -1,0 +1,16 @@
+/* Next.js port (not from the static site). These booking calls to action were <button>s and are links now. Browsers
+   give a <button> these defaults; :where() keeps them as weak as a browser default, so every site rule still wins. */
+:where(
+  a.hdr-cta,
+  a.mnav-cta,
+  a.hero-cta-primary,
+  a.cf-register,
+  a.cf-chip,
+  a.pg-cta,
+  a.fc-cta,
+  a.care-card-register
+) {
+  display: inline-block;
+  text-align: center;
+  text-rendering: auto;
+}

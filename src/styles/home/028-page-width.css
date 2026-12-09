@@ -1,0 +1,23 @@
+/* Ported from /assets/css/page-width.css (original <link> #28). */
+/* Wider content, 30 Oct (Shali: container too narrow). Sections share the navbar's edges (40 px desktop, 24 px tablet,
+   16 px phone, from navbar-reference.css) up to a 1600 px content width; wider screens centre that width. Overrides the
+   1120 px column in page-rhythm.css and the narrower wraps in the newer sections. */
+:root {
+  --yl-content: 1600px;
+  --yl-edge: var(--yl-nav-inset, 40px);
+}
+#arriving,
+#faq {
+  padding-inline: var(--yl-inset);
+}
+#arriving .ar-wrap {
+  max-width: var(--yl-content);
+}
+html #centre .ct-inner {
+  padding-inline: var(--yl-inset);
+}
+#myhealth .mh-head,
+#myhealth .mh-foot {
+  max-width: var(--yl-content);
+  margin-inline: auto;
+}

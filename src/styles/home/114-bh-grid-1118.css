@@ -1,0 +1,92 @@
+/* Ported from /assets/css/bh-grid-1118.css (original <link> #114). */
+/* 18 Nov (Sudhakar call, points 9-11): "why one card in all that space, why go inside to see it" - the five optional tests sit side by side
+   across the width with their descriptions; no carousel. Same card look (photo, beige copy panel). */
+html[data-s2] body:not(#_):not(#_) #quiet-story.da.da-direct #beyond .bh-col {
+  width: 100%;
+  max-width: 1320px !important;
+  margin: 8px auto 0 !important;
+}
+html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #beyond .bh-grid-1118 {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  grid-auto-flow: row !important;
+  grid-auto-columns: auto !important;
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+  overflow: visible !important;
+}
+html
+  body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+  #beyond
+  .bh-grid-1118
+  > .yl-addon-card {
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column;
+  flex: none !important;
+}
+html
+  body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+  #beyond
+  .bh-grid-1118
+  .bh-tag {
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: rgba(14, 14, 15, 0.6);
+}
+html
+  body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+  #beyond
+  .bh-grid-1118
+  .dd-addon-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #beyond .bh-grid-1118 {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  }
+  html
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+    #beyond
+    .bh-grid-1118
+    > .yl-addon-card {
+    grid-column: span 2 !important;
+    grid-row: auto !important;
+  }
+  html
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+    #beyond
+    .bh-grid-1118
+    > .yl-addon-card:nth-child(4) {
+    grid-column: 2 / span 2 !important;
+  }
+}
+@media (max-width: 767px) {
+  html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #beyond .bh-grid-1118 {
+    display: flex !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    gap: 12px !important;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--site-gutter, 16px)) !important;
+    padding-inline: var(--site-gutter, 16px) !important;
+    scroll-padding-inline: var(--site-gutter, 16px);
+  }
+  html
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+    #beyond
+    .bh-grid-1118
+    > .yl-addon-card {
+    flex: 0 0 78vw !important;
+    scroll-snap-align: start;
+  }
+}

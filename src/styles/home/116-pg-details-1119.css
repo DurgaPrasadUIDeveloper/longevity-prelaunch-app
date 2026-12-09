@@ -1,0 +1,132 @@
+/* Ported from /assets/css/pg-details-1119.css (original <link> #116). */
+/* 19 Nov: 90-day programme cards are clickable (stretched button + "View details"), details popup reuses the Care popup look. */
+#programs .pg-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition:
+    background-color 0.35s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#programs .pg-card:hover {
+  transform: translateY(-3px);
+}
+#programs .pg-open {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 18px 0 0;
+  border: 0;
+  background: none;
+  color: #0e0e0f;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  text-align: left;
+}
+#programs .pg-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+#programs .pg-open .sl {
+  font-size: 16px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#programs .pg-card:hover .pg-open .sl {
+  transform: translateX(3px);
+}
+#programs .pg-open:focus-visible {
+  outline: none;
+}
+#programs .pg-open:focus-visible::after {
+  outline: 2px solid #806039;
+  outline-offset: 4px;
+}
+.pg-detail h3 {
+  margin: 22px 0 6px !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: rgba(244, 242, 237, 0.58) !important;
+  font-weight: 500;
+}
+.pg-detail .care-detail-description {
+  margin: 0;
+}
+.pg-detail .care-detail-head p:empty {
+  display: none;
+}
+.pg-detail .care-detail-head {
+  justify-content: flex-end;
+}
+.pg-detail #pg-detail-register {
+  margin-top: 28px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #programs .pg-card,
+  #programs .pg-open .sl {
+    transition: none;
+  }
+  #programs .pg-card:hover {
+    transform: none;
+  }
+}
+/* the global type scale pins every h3 at 22px (44x :not) - keep the two popup labels small and quiet */
+html[lang]
+  body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_)
+  .pg-detail
+  .care-detail-inner
+  > h3 {
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: rgba(244, 242, 237, 0.55) !important;
+  margin: 24px 0 8px !important;
+  font-weight: 500 !important;
+}
+html[lang]
+  body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_)
+  .pg-detail
+  #pg-detail-title {
+  font-size: clamp(26px, 2.2vw, 34px) !important;
+  line-height: 1.15 !important;
+  outline: none !important;
+}
+html[lang]
+  body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+  .pg-detail
+  #pg-detail-title:is(:focus, :focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}

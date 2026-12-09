@@ -1,0 +1,7 @@
+/* Ported from /assets/css/polish-1103.css (original <link> #52). */
+/* 3 Nov (Shali): hero slideshow runs without the pause/play button. Loaded last.
+   (The shorter final CTA film from earlier today was reverted at Shali's request - the film is back to its original size
+   and framing in final-cta.css.) */
+#top .hero-slide-toggle {
+  display: none !important;
+}

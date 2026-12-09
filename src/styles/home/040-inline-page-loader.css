@@ -1,0 +1,141 @@
+/* Ported from the inline <style> block #40 of index.html. */
+/* Opening loader, light (19 Nov, Shali: "page loader as previous but light theme, fast and subtle, relevant to the
+   black-hole icon and concept"). White screen, the YODA black-hole symbol in ink at the centre. Two fine arcs orbit it and
+   spiral inward, as light does around a black hole, while a hairline of light is drawn in along the symbol's own
+   horizontal axis. When the page is ready the symbol draws slightly inward and the screen clears (0.45 s).
+   Shown for at least 0.7 s, never longer than 4 s; without JS it clears itself after 4 s. Reduced motion: still symbol.
+   Previous dark version: work/backups/2026-11-19-loader/index.html */
+#yl-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  transition:
+    opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0.45s;
+  animation: yl-l-out 0.45s 4s forwards;
+}
+#yl-loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+}
+html.yl-loading,
+html.yl-loading body {
+  overflow: hidden;
+}
+.yl-l-stage {
+  position: relative;
+  width: min(132px, 36vw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#yl-loader.is-done .yl-l-stage {
+  transform: scale(0.86);
+}
+.yl-l-mark {
+  position: relative;
+  width: 44%;
+  height: auto;
+  fill: #141414;
+  opacity: 0;
+  transform: scale(0.84);
+  animation: yl-l-in 0.5s 0.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.yl-l-orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.yl-l-orbit circle {
+  fill: none;
+  stroke: #141414;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  transform-origin: 60px 60px;
+  opacity: 0;
+}
+.yl-l-orbit .a {
+  stroke-dasharray: 46 400;
+  animation: yl-l-fall 1.15s cubic-bezier(0.5, 0, 0.75, 0.4) infinite;
+}
+.yl-l-orbit .b {
+  stroke-dasharray: 22 400;
+  animation: yl-l-fall 1.15s 0.58s cubic-bezier(0.5, 0, 0.75, 0.4) infinite;
+}
+.yl-l-axis {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  height: 1px;
+  margin: -0.5px 0 0 -75%;
+  background: linear-gradient(
+    90deg,
+    rgba(20, 20, 20, 0),
+    rgba(20, 20, 20, 0.32) 30%,
+    rgba(20, 20, 20, 0) 46%,
+    rgba(20, 20, 20, 0) 54%,
+    rgba(20, 20, 20, 0.32) 70%,
+    rgba(20, 20, 20, 0)
+  );
+  transform: scaleX(1.25);
+  opacity: 0;
+  animation: yl-l-axis 1.15s 0.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes yl-l-in {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes yl-l-fall {
+  0% {
+    opacity: 0;
+    transform: rotate(0deg) scale(1);
+  }
+  18% {
+    opacity: 0.5;
+  }
+  80% {
+    opacity: 0.34;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(400deg) scale(0.42);
+  }
+}
+@keyframes yl-l-axis {
+  0% {
+    opacity: 0;
+    transform: scaleX(1.25);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0.5);
+  }
+}
+@keyframes yl-l-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yl-l-orbit circle,
+  .yl-l-axis {
+    animation: none;
+    opacity: 0;
+  }
+  .yl-l-mark {
+    animation: yl-l-in 0.01s forwards;
+  }
+}

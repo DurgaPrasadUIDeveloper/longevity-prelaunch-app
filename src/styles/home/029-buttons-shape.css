@@ -1,0 +1,35 @@
+/* Ported from /assets/css/buttons-shape.css (original <link> #29). */
+/* One button shape, 30 Oct (Shali: "all buttons rectangle round, as in the navbar"): the navbar's 16 px rounded rectangle for
+   every button and icon button, CTAs, close buttons and carousel arrows alike. Loaded last; !important because the older
+   section files set radii with id selectors. Thumbnails and the choice chips in the forms keep their own small radius. */
+:is(
+  .hdr-cta,
+  .mobile-nav-toggle,
+  .mnav-close,
+  .mnav-cta,
+  .hz-cta,
+  .ct-portal,
+  .mh-btn,
+  .mh-cta,
+  .ar-cta,
+  .bh-tab,
+  .fc-cta,
+  .ft-cta,
+  .reg-close,
+  .reg-submit,
+  #done-register,
+  #done-enquire,
+  .cg-close,
+  .cg-arrow,
+  .ad-close,
+  .ad-register,
+  #wd-enquire,
+  .demo-close,
+  .btn,
+  .plan-cta,
+  .addons-cta,
+  .nk-cta,
+  .wl-btn
+) {
+  border-radius: 16px !important;
+}

@@ -1,0 +1,286 @@
+/* Ported from /assets/css/premium-type-1117.css (original <link> #102). */
+/* 17 Nov (Shali: "font, type and arrangement more premium, like fontbarcelona.com"). Idea taken, not copied: a small
+   monospaced face in capitals for everything that is UI (nav, labels, buttons, facts, footer), square corners, quiet
+   ink colours and more air; Cormorant Garamond stays for the editorial lines. Three review directions (?ty=1|2|3):
+   1 Mono body: Cormorant headings, body and UI in DM Mono (body sentence case, UI capitals)
+   2 Serif body: Cormorant headings and body, only the UI in DM Mono capitals
+   3 All mono: headings in DM Mono capitals too (closest to the reference), smaller and lighter
+   :not(#_) x4 sits above font-cormorant-1117.css (x3). */
+:root {
+  --f-mono: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --ink: #141414;
+  --ink-2: #5d5a55;
+  --ink-3: #8c8882;
+}
+
+/* square corners removed 17 Nov (Shali: keep the rounded corners as before) */
+
+/* ---------- shared: UI text in mono capitals ---------- */
+html[data-ty]
+  body:not(#_):not(#_):not(#_):not(#_)
+  :is(
+    .ann-short,
+    .hdr-nav a,
+    .hdr-nav .nav-t,
+    .hdr-cta,
+    .mnav a,
+    button:not(.hero-tip-btn):not(.mh-media *),
+    .btn,
+    a.hero-assess,
+    a.qs-more,
+    .cf-chip,
+    .cf-register,
+    .pg-cta,
+    #care .care-story-nav button,
+    .dd-addon-category,
+    .dd-focus,
+    #top .hero-facts li,
+    #programs li:not(.pg-card):not(.mh-media *),
+    .pg-note,
+    .mh-demo-note,
+    footer :is(a, p:not(.ft-tagline), h2, li, address),
+    footer .ft-ch
+  ) {
+  font-family: var(--f-mono) !important;
+  font-size-adjust: none !important;
+  text-transform: uppercase;
+  font-weight: 400 !important;
+  font-size: 11.5px !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0.06em !important;
+}
+/* buttons: slimmer, flatter */
+html[data-ty]
+  body:not(#_):not(#_):not(#_):not(#_)
+  :is(a.hero-assess, .hero-cta-primary, .hdr-cta, .pg-cta, .cf-register, .btn, a.qs-more) {
+  font-size: 12px !important;
+  line-height: 1 !important;
+  letter-spacing: 0.08em !important;
+  min-height: 46px;
+  padding-inline: 22px !important;
+  box-shadow: none !important;
+}
+html[data-ty]
+  body:not(#_):not(#_):not(#_):not(#_)
+  #top
+  .hero-ctas
+  :is(.hero-cta-primary, .hero-assess) {
+  min-height: 50px;
+  padding-inline: 26px !important;
+}
+html[data-ty] body:not(#_):not(#_):not(#_):not(#_) .hdr-cta {
+  min-height: 40px;
+  padding-inline: 16px !important;
+}
+html[data-ty] body:not(#_):not(#_):not(#_):not(#_) #top .hero-facts li {
+  font-size: 11px !important;
+  letter-spacing: 0.1em !important;
+  color: rgba(233, 228, 218, 0.78);
+}
+html[data-ty] body:not(#_):not(#_):not(#_):not(#_) .ann-short {
+  font-size: 10.5px !important;
+  letter-spacing: 0.12em !important;
+  line-height: 1 !important;
+}
+
+/* quieter ink on the light sections */
+html[data-ty]
+  body
+  :is(#quiet-story, #beyond, #care, #programs, #myhealth, #about, #faq)
+  :is(h1, h2, h3, .neo-word) {
+  color: var(--ink) !important;
+}
+
+/* ---------- 1 Mono body ---------- */
+html[data-ty='1']
+  body:not(#_):not(#_):not(#_):not(#_)
+  :is(#quiet-story, #beyond, #care, #programs, #myhealth, #about, #faq, #final-cta)
+  :is(
+    p:not(.quiet-subhead):not(.mh-media *),
+    li:not(.pg-card):not(.mh-media *):not(.mh-card):not(.dd-addon),
+    dd
+  ),
+html[data-ty='1'] body:not(#_):not(#_):not(#_):not(#_) #top .hero-sub {
+  font-family: var(--f-mono) !important;
+  font-size-adjust: none !important;
+  font-weight: 300 !important;
+  font-size: 13px !important;
+  line-height: 1.75 !important;
+  letter-spacing: 0.01em !important;
+}
+html[data-ty='1'] body:not(#_):not(#_):not(#_):not(#_) #top .hero-sub {
+  font-size: 13px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em !important;
+  max-width: 40em;
+  color: rgba(233, 228, 218, 0.8);
+}
+html[data-ty='1']
+  body
+  :is(#quiet-story, #beyond, #care, #programs, #myhealth, #about, #faq)
+  :is(p:not(.quiet-subhead):not(.mh-media *), dd) {
+  color: var(--ink-2) !important;
+}
+
+/* ---------- 2 Serif body: body stays Cormorant (font-cormorant-1117.css), a little smaller and darker ---------- */
+html[data-ty='2'] body:not(#_):not(#_):not(#_):not(#_) #top .hero-sub {
+  font-family: var(--f-mono) !important;
+  font-size-adjust: none !important;
+  font-weight: 400 !important;
+  font-size: 12.5px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em !important;
+  line-height: 1.8 !important;
+  color: rgba(233, 228, 218, 0.8);
+}
+
+/* ---------- 3 All mono: headings in mono capitals, light, smaller ---------- */
+html[data-ty='3']
+  body:not(#_):not(#_):not(#_):not(#_)
+  :is(h1, h2, h3, .display, .neo-word, .quiet-subhead, .ft-tagline, #faq summary, #faq summary *),
+html[data-ty='3'] body:not(#_):not(#_):not(#_):not(#_) #hero-h * {
+  font-family: var(--f-mono) !important;
+  font-size-adjust: none !important;
+  text-transform: uppercase;
+  font-weight: 300 !important;
+  letter-spacing: 0.02em !important;
+}
+html[data-ty='3'] body:not(#_):not(#_):not(#_):not(#_) #hero-h {
+  font-size: clamp(30px, 3.4vw, 52px) !important;
+  line-height: 1.15 !important;
+  max-width: 18em !important;
+}
+html[data-ty='3'] body:not(#_):not(#_):not(#_):not(#_) :is(h2, h2 .neo-word, #final-cta .neo-word) {
+  font-size: clamp(24px, 2.4vw, 36px) !important;
+  line-height: 1.2 !important;
+}
+html[data-ty='3'] body:not(#_):not(#_):not(#_):not(#_) :is(h3, .quiet-subhead, .ft-tagline) {
+  font-size: 15px !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.06em !important;
+  font-weight: 400 !important;
+}
+html[data-ty='3'] body:not(#_):not(#_):not(#_):not(#_) :is(#faq summary, #faq summary *) {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0.06em !important;
+  font-weight: 400 !important;
+}
+html[data-ty='3']
+  body:not(#_):not(#_):not(#_):not(#_)
+  :is(#quiet-story, #beyond, #care, #programs, #myhealth, #about, #faq, #final-cta)
+  :is(
+    p:not(.quiet-subhead):not(.mh-media *),
+    li:not(.pg-card):not(.mh-media *):not(.mh-card):not(.dd-addon),
+    dd
+  ),
+html[data-ty='3'] body:not(#_):not(#_):not(#_):not(#_) #top .hero-sub {
+  font-family: var(--f-mono) !important;
+  font-size-adjust: none !important;
+  font-weight: 300 !important;
+  font-size: 12.5px !important;
+  line-height: 1.75 !important;
+  letter-spacing: 0.02em !important;
+}
+html[data-ty='3'] body:not(#_):not(#_):not(#_):not(#_) #top .hero-sub {
+  text-transform: uppercase;
+  letter-spacing: 0.08em !important;
+  color: rgba(233, 228, 218, 0.8);
+}
+
+@media (max-width: 767px) {
+  html[data-ty]
+    body:not(#_):not(#_):not(#_):not(#_)
+    #top
+    .hero-ctas
+    :is(.hero-cta-primary, .hero-assess) {
+    min-height: 48px;
+  }
+  html[data-ty='1'] body:not(#_):not(#_):not(#_):not(#_) #top .hero-sub,
+  html[data-ty='2'] body:not(#_):not(#_):not(#_):not(#_) #top .hero-sub {
+    font-size: 11.5px !important;
+  }
+}
+
+/* 17 Nov (Shali: "body font too small, unable to read"): option 3 sizes raised. Body 12.5 px light -> 15.5 px regular
+   (phones 15 px), darker ink; UI capitals 11.5 -> 12.5 px; card titles, FAQ and buttons up one step. */
+:root {
+  --ink-2: #46433f;
+}
+html[data-ty='3']
+  body:not(#_):not(#_):not(#_):not(#_)
+  :is(#quiet-story, #beyond, #care, #programs, #myhealth, #about, #faq, #final-cta)
+  :is(
+    p:not(.quiet-subhead):not(.mh-media *),
+    li:not(.pg-card):not(.mh-media *):not(.mh-card):not(.dd-addon),
+    dd
+  ) {
+  font-size: 15.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.7 !important;
+  letter-spacing: 0 !important;
+}
+html[data-ty='3'] body:not(#_):not(#_):not(#_):not(#_) #top .hero-sub {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.7 !important;
+}
+html[data-ty]
+  body:not(#_):not(#_):not(#_):not(#_)
+  :is(
+    .hdr-nav a,
+    .hdr-nav .nav-t,
+    .mnav a,
+    .cf-chip,
+    #care .care-story-nav button,
+    .dd-addon-category,
+    .dd-focus,
+    #programs li:not(.pg-card):not(.mh-media *),
+    .pg-note,
+    .mh-demo-note,
+    footer :is(a, p:not(.ft-tagline), h2, li, address),
+    footer .ft-ch
+  ) {
+  font-size: 12.5px !important;
+}
+html[data-ty]
+  body:not(#_):not(#_):not(#_):not(#_)
+  :is(a.hero-assess, .hero-cta-primary, .pg-cta, .cf-register, .btn, a.qs-more) {
+  font-size: 13px !important;
+}
+html[data-ty] body:not(#_):not(#_):not(#_):not(#_) #top .hero-facts li {
+  font-size: 12px !important;
+}
+html[data-ty] body:not(#_):not(#_):not(#_):not(#_) .ann-short {
+  font-size: 11.5px !important;
+}
+html[data-ty='3'] body:not(#_):not(#_):not(#_):not(#_) :is(h3, .quiet-subhead, .ft-tagline) {
+  font-size: 17px !important;
+}
+html[data-ty='3'] body:not(#_):not(#_):not(#_):not(#_) :is(#faq summary, #faq summary *) {
+  font-size: 15px !important;
+}
+@media (max-width: 767px) {
+  html[data-ty='3']
+    body:not(#_):not(#_):not(#_):not(#_)
+    :is(#quiet-story, #beyond, #care, #programs, #myhealth, #about, #faq, #final-cta)
+    :is(
+      p:not(.quiet-subhead):not(.mh-media *),
+      li:not(.pg-card):not(.mh-media *):not(.mh-card):not(.dd-addon),
+      dd
+    ) {
+    font-size: 15px !important;
+  }
+  html[data-ty='3'] body:not(#_):not(#_):not(#_):not(#_) #top .hero-sub {
+    font-size: 13.5px !important;
+  }
+  html[data-ty] body:not(#_):not(#_):not(#_):not(#_) #care .care-story-nav button {
+    font-size: 11px !important;
+    letter-spacing: 0.04em !important;
+  }
+}
+@media (max-width: 767px) {
+  html[data-ty='3'] body:not(#_):not(#_):not(#_):not(#_) #hero-h {
+    font-size: min(28px, 7.2vw) !important;
+  }
+}

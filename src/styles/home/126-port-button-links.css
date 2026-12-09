@@ -1,0 +1,31 @@
+/* Next.js port (not from the static site). "Book a consultation" in the programme details dialog was a <button>; two
+   rules styled it as one (102-premium-type-1117.css: mono capitals; 089-cards-square-1117.css: square corners).
+   The same declarations, for the link it is now. */
+html[data-ty] body:not(#_):not(#_):not(#_):not(#_) #pg-detail-dialog a#pg-detail-register {
+  font-family: var(--f-mono) !important;
+  font-size-adjust: none !important;
+  text-transform: uppercase;
+  font-weight: 400 !important;
+  font-size: 11.5px !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0.06em !important;
+}
+html[lang]
+  body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  )
+  dialog
+  a#pg-detail-register {
+  border-radius: 0 !important;
+  corner-shape: initial !important;
+}
+
+/* The menu's "Book your Horizon" was a <button> too: 082-nav-fb-1117.css sets it `display: inline !important`, which a
+   button shows as inline-block (so its slide-in transform applies). The same for the link. */
+html[lang]
+  body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+  #mobile-nav-panel
+  .mnav-foot
+  a.mnav-cta {
+  display: inline-block !important;
+}

@@ -1,0 +1,6 @@
+/* Next.js port (not from the static site). The Book controls and the pathway tabs are links now (they were
+   <summary> and <button>). The rules of 049-site-polish.css that styled those elements, rewritten for the links, at the same
+   place in the cascade. */
+.yl-detail-page #stations .ht-tabs a:where(.ht-tabs > *, .dd-next-actions > .dd-button, .mnav-cta) {
+  font-size: 14px;
+}

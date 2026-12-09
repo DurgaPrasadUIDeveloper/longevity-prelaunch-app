@@ -1,0 +1,39 @@
+/* Next.js port (not from the static site). The Book controls and the pathway tabs are links now (they were
+   <summary> and <button>). The rules of 098-polish-1117.css that styled those elements, rewritten for the links, at the same
+   place in the cascade. */
+html[lang]
+  body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_)
+  :is(
+    a:where(:not(*)),
+    a:where(.ht-tabs > *, .dd-next-actions > .dd-button, .mnav-cta),
+    a:where(.dd-register-picker > *),
+    input:where(:not(*)),
+    select:where(:not(*)),
+    textarea:where(:not(*)),
+    [tabindex]:where(:not(*))
+  ):focus-visible {
+  outline: 2px solid var(--p-ink) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.9) !important;
+}
+html[lang]
+  body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
+    #_
+  ):not(#_):not(#_):not(#_):not(#_)
+  :is(
+    a:where(:not(*)),
+    a:where(.ht-tabs > *, .dd-next-actions > .dd-button, .mnav-cta),
+    a:where(.dd-register-picker > *)
+  ):focus:not(:focus-visible) {
+  outline: none !important;
+}

@@ -1,0 +1,10 @@
+/* Ported from /assets/css/care-images.css (original <link> #34). */
+/* 30 Oct 16:25: Shali's own Care images shown as delivered: no blur or wash over the photo, no desaturation. */
+#care .cf-fig img {
+  filter: none;
+}
+#care .cf-fig::before {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: none;
+}

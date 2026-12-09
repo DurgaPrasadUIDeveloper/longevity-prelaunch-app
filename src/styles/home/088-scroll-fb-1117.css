@@ -1,0 +1,64 @@
+/* Ported from /assets/css/scroll-fb-1117.css (original <link> #88). */
+/* 17 Nov (Shali: "second section scroll reveal, same smoothness as fontbarcelona.com"). Measured there: Lenis smooth
+   scroll; the hero is pinned for one screen while the next section (opaque) slides up over it; the hero video zooms
+   slowly (1.10 -> 1.20) and drifts down while pinned. Same here: the hero track is two screens tall with the hero sticky
+   at the top, and the Horizon section is pulled up one screen so it covers the hero as you scroll. */
+html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .home-hero-track {
+  height: 200vh !important;
+  height: 200svh !important;
+  margin-bottom: -100vh !important;
+  margin-bottom: -100svh !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+html[lang]
+  body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+  .home-hero-track
+  #top {
+  position: sticky !important;
+  top: 0 !important;
+}
+html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #quiet-story {
+  position: relative !important;
+  z-index: 3 !important;
+  background: #fff !important;
+}
+/* video box clips; the video inside fills it and carries the zoom / drift */
+html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #top .hero-film {
+  overflow: hidden !important;
+}
+html[lang]
+  body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+  #top
+  .hero-film
+  .hero-film-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  display: block;
+  transform: translate3d(0, 0, 0) scale(1.1);
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[lang] body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .home-hero-track {
+    height: auto !important;
+    margin-bottom: 0 !important;
+  }
+  html[lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+    .home-hero-track
+    #top {
+    position: relative !important;
+  }
+  html[lang]
+    body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
+    #top
+    .hero-film
+    .hero-film-media {
+    transform: none;
+  }
+}
