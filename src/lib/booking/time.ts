@@ -6,10 +6,10 @@ import type { Day, Slot } from '@/types/booking';
  * Times use the browser's clock, as on the static site.
  */
 
-/** Opening day of the centre (14 Dec 2026). */
-export const OPENING = { y: 2026, mo: 11, d: 14 } as const;
+/** Opening day of the centre (21 Dec 2026). */
+export const OPENING = { y: 2026, mo: 11, d: 21 } as const;
 /** Fallback visit day for age checks before a date is chosen (checkout). */
-export const OPENING_KEY = '2026-12-14';
+export const OPENING_KEY = '2026-12-21';
 /** Horizon window length and the five arrival times (8:00, 10:30, 1:00, 3:30, 6:00). */
 export const HZ_MIN = 150;
 export const ARRIVALS = [0, 150, 300, 450, 600] as const;

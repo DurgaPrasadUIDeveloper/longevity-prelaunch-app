@@ -560,7 +560,7 @@ export const faq = {
     },
     {
       q: 'When can I book?',
-      a: 'Now, online. Choose a date from 14 December, when the centre opens, and pay at checkout.',
+      a: 'Now, online. Choose a date from 21 December, when the centre opens, and pay at checkout.',
     },
     { q: 'Where is the centre?', a: 'Inorbit Mall Road, Madhapur, Hyderabad.' },
     {
